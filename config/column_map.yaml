@@ -1,0 +1,258 @@
+# =============================================================================
+# Column map: Qualtrics export -> semantic variable names
+# =============================================================================
+# IMPORTANT: the raw export reuses the same question CODES (Q2, Q3, Q4_1, ...)
+# for two different blocks:
+#   - Block A (actual consumption)      -> columns 19-96, 139-154
+#   - Block B (hypothetical "would you  -> columns 97-138, codes Q2..Q16
+#     drink more?" branch)                 collide with Block A codes!
+#
+# Because the CODE row is ambiguous, the loader keys renaming on the ImportId
+# row (row 3), which IS unique. The mapping below is therefore organized by
+# ImportId. See src/cafeina_tesis/io.py for how this is applied.
+# =============================================================================
+
+# How the loader identifies columns. Options: import_id | code | position
+key: import_id
+
+# -----------------------------------------------------------------------------
+# Metadata / Qualtrics system fields
+# -----------------------------------------------------------------------------
+metadata:
+  startDate: start_date
+  endDate: end_date
+  status: status
+  progress: progress
+  duration: duration_seconds
+  finished: finished
+  recordedDate: recorded_date
+  _recordId: response_id
+  locationLatitude: location_lat
+  locationLongitude: location_lon
+  distributionChannel: distribution_channel
+  userLanguage: user_language
+  Q_DuplicateRespondent: dup_flag
+  Q_BallotBoxStuffing: ballot_stuffing_flag
+
+# -----------------------------------------------------------------------------
+# Demographics & eligibility
+# -----------------------------------------------------------------------------
+demographics:
+  QID1: es_chileno          # Q1  ¿Usted es chileno/a?
+  QID2: es_pregrado         # Q2  ¿estudiante de pregrado en PUC?
+  QID3_TEXT: edad           # Q3  Edad (años)
+  QID4: genero              # Q4  Género
+  QID5: carrera             # Q5  Carrera
+  QID6: ano_estudio         # Q6  Año de estudio
+  QID7: transporte          # Q7  modo de transporte (multi)
+  QID7_6_TEXT: transporte_otro
+  QID8: apoyo_financiero    # Q8  becas/gratuidad
+  QID9: presupuesto_cafeina # Q9  presupuesto personal cafeína
+
+# -----------------------------------------------------------------------------
+# Attitudes / self-perception (Likert)
+# -----------------------------------------------------------------------------
+attitudes:
+  QID13_5: act_importante_saber       # Q13_1
+  QID13_6: act_estudiantes_informados # Q13_2
+  QID13_7: act_consecuencias_graves   # Q13_3
+  QID91: percibe_consumo_alto         # Q91
+  QID14: nivel_informado_autopercibido # Q14
+  QID38: seguridad_respuestas         # Q38 confidence in quiz
+  QID37: ha_visto_etiquetas           # Q37
+  QID36: sellos_recordados            # Q36
+
+# -----------------------------------------------------------------------------
+# Knowledge quiz items (feed SC0). Mark correct answers in analysis_params if
+# re-scoring is ever needed; SC0 is the pre-computed Qualtrics score.
+# -----------------------------------------------------------------------------
+knowledge_quiz:
+  QID15: k_nescafe_mg
+  QID17: k_redbull_mg
+  QID18: k_te_negro_mg
+  QID22: k_cocacola_mg
+  QID23: k_score_mg
+  QID24: k_mas_cafeina_1
+  QID84: k_mas_cafeina_2
+  QID26: k_mas_cafeina_3
+  QID27: k_sinazucar_menos
+  QID28: k_cafe_be_sobrepasa
+  QID29: k_ingesta_maxima
+  QID30: k_no_ingrediente
+  QID31: k_quien_no_debe
+  QID32: k_tarde_noche
+  QID33: k_abstinencia
+  QID34: k_no_efecto_adverso
+  QID35: k_tolerancia
+  QID87: k_be_hidratacion
+score:
+  SC_3Jkll3AwFeoEZJc: conocimiento_score   # SC0 (0-16)
+
+# -----------------------------------------------------------------------------
+# Consumption gates (yes/no) and modifiers
+# -----------------------------------------------------------------------------
+consumption_gates:
+  QID39: toma_be            # Q40  ¿Toma bebidas energéticas?
+  QID42: be_cuales          # Q42
+  QID43: toma_cafe          # Q43
+  QID45: toma_te            # Q45
+  QID47: toma_gaseosa       # Q47
+  QID48: gaseosa_tipo       # Q48 normal/cero/light
+  QID50: come_barras        # Q50
+  QID52: toma_pastillas     # Q52
+  QID53_TEXT: pastillas_desc # Q53
+  QID54: otra_forma         # Q54
+  QID54_1_TEXT: otra_forma_texto
+
+# -----------------------------------------------------------------------------
+# ACTUAL consumption counts (Block A). Used for cafeina_mg_dia.
+# Group lists referenced by cleaning bounds and scoring.
+# -----------------------------------------------------------------------------
+consumption_counts:
+  energy_drinks:            # Q41_1 .. Q41_10
+    QID41_1: be_redbull_250
+    QID41_2: be_redbull_355
+    QID41_3: be_redbull_473
+    QID41_4: be_monster_trad
+    QID41_5: be_monster_mango
+    QID41_6: be_monster_otro
+    QID41_7: be_score_original
+    QID41_8: be_score_gorrilla_zero
+    QID41_9: be_score_mango
+    QID41_10: be_score_mojito
+  coffee:                   # Q44_1 .. Q44_4
+    QID44_1: cafe_nescafe
+    QID44_2: cafe_filtrado
+    QID44_3: cafe_espresso
+    QID44_4: cafe_descafeinado
+  tea:                      # Q46_1 .. Q46_4
+    QID46_1: te_negro
+    QID46_2: te_verde
+    QID46_3: te_mate
+    QID46_4: te_hierba
+  soda:                     # Q49_1 .. Q49_12
+    QID49_1: coca_normal_lata350
+    QID49_2: coca_normal_lata220
+    QID49_3: coca_normal_botella591
+    QID49_4: coca_normal_vaso200
+    QID49_5: coca_cero_lata350
+    QID49_6: coca_cero_lata220
+    QID49_7: coca_cero_botella591
+    QID49_8: coca_cero_vaso200
+    QID49_9: coca_light_lata350
+    QID49_10: coca_light_lata220
+    QID49_11: coca_light_botella591
+    QID49_12: coca_light_vaso200
+  bars:                     # Q51_1
+    QID51_1: barras_proteina
+
+# -----------------------------------------------------------------------------
+# HYPOTHETICAL "would you drink more?" block (Block B). NOT used for
+# cafeina_mg_dia. Kept (prefixed hipo_) for exploratory analysis. These are the
+# colliding codes (Q2..Q16) disambiguated purely by ImportId.
+# -----------------------------------------------------------------------------
+hypothetical_block:
+  QID1220291104: hipo_tomaria_mas_be
+  QID1220291105: hipo_be_cuales
+  QID1220291106_1: hipo_be_redbull_250
+  QID1220291106_2: hipo_be_redbull_355
+  QID1220291106_3: hipo_be_redbull_473
+  QID1220291106_4: hipo_be_monster_trad
+  QID1220291106_5: hipo_be_monster_mango
+  QID1220291106_6: hipo_be_monster_otro
+  QID1220291106_7: hipo_be_score_original
+  QID1220291106_8: hipo_be_score_gorrilla_zero
+  QID1220291106_9: hipo_be_score_mango
+  QID1220291106_10: hipo_be_score_mojito
+  QID1220291107: hipo_tomaria_mas_cafe
+  QID1220291108_1: hipo_cafe_nescafe
+  QID1220291108_2: hipo_cafe_filtrado
+  QID1220291108_3: hipo_cafe_espresso
+  QID1220291108_4: hipo_cafe_descafeinado
+  QID1220291109: hipo_tomaria_mas_te
+  QID1220291110_1: hipo_te_negro
+  QID1220291110_2: hipo_te_verde
+  QID1220291110_3: hipo_te_mate
+  QID1220291110_4: hipo_te_hierba
+  QID1220291111: hipo_tomaria_mas_gaseosa
+  QID1220291112: hipo_gaseosa_tipo
+  QID1220291113_1: hipo_coca_normal_lata350
+  QID1220291113_2: hipo_coca_normal_lata220
+  QID1220291113_3: hipo_coca_normal_botella591
+  QID1220291113_4: hipo_coca_normal_vaso200
+  QID1220291113_5: hipo_coca_cero_lata350
+  QID1220291113_6: hipo_coca_cero_lata220
+  QID1220291113_7: hipo_coca_cero_botella591
+  QID1220291113_8: hipo_coca_cero_vaso200
+  QID1220291113_9: hipo_coca_light_lata350
+  QID1220291113_10: hipo_coca_light_lata220
+  QID1220291113_11: hipo_coca_light_botella591
+  QID1220291113_12: hipo_coca_light_vaso200
+  QID1220291114: hipo_comeria_mas_barras
+  QID1220291115_1: hipo_barras_proteina
+  QID1220291116: hipo_tomaria_mas_pastillas
+  QID1220291117_TEXT: hipo_pastillas_desc
+  QID1220291118: hipo_otra_forma
+  QID1220291118_1_TEXT: hipo_otra_forma_texto
+
+# -----------------------------------------------------------------------------
+# Context, motives, health conditions, adverse effects
+# -----------------------------------------------------------------------------
+context_health:
+  QID72: consume_antes_dormir       # within 6h of sleep
+  QID73: situaciones_be             # contexts for BE (multi)
+  QID73_12_TEXT: situaciones_be_otro
+  QID90: situaciones_otras          # contexts for other caffeine
+  QID90_12_TEXT: situaciones_otras_otro
+  QID74: motivos_be                 # motives for BE (multi)
+  QID74_8_TEXT: motivos_be_otro
+  QID89: motivos_otras              # motives for other caffeine
+  QID89_8_TEXT: motivos_otras_otro
+  QID75: condiciones_salud          # health conditions
+  QID76: problemas_sueno            # sleep problems
+  QID78: ansiedad                   # anxiety/panic/stress
+  QID82: efectos_experimentados     # adverse effects experienced (multi)
+  QID82_6_TEXT: efectos_otro
+  QID83: nota_diferencia_sin_cafeina
+
+# -----------------------------------------------------------------------------
+# Convenience group references (semantic names, post-rename) used by the
+# cleaning bounds, consistency checks, and scoring modules.
+# -----------------------------------------------------------------------------
+groups:
+  energy_drink_counts:
+    - be_redbull_250
+    - be_redbull_355
+    - be_redbull_473
+    - be_monster_trad
+    - be_monster_mango
+    - be_monster_otro
+    - be_score_original
+    - be_score_gorrilla_zero
+    - be_score_mango
+    - be_score_mojito
+  coffee_counts:
+    - cafe_nescafe
+    - cafe_filtrado
+    - cafe_espresso
+    - cafe_descafeinado
+  tea_counts:
+    - te_negro
+    - te_verde
+    - te_mate
+    - te_hierba
+  soda_counts:
+    - coca_normal_lata350
+    - coca_normal_lata220
+    - coca_normal_botella591
+    - coca_normal_vaso200
+    - coca_cero_lata350
+    - coca_cero_lata220
+    - coca_cero_botella591
+    - coca_cero_vaso200
+    - coca_light_lata350
+    - coca_light_lata220
+    - coca_light_botella591
+    - coca_light_vaso200
+  bar_counts:
+    - barras_proteina

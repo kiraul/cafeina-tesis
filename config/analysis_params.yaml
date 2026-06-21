@@ -1,0 +1,59 @@
+# =============================================================================
+# Analysis parameters (applied AFTER cleaning)
+# =============================================================================
+# Settings for descriptive stats, knowledge scoring, and hypothesis testing.
+# These are intentionally separate from exclusion_criteria.yaml so that the
+# cleaning stage and the analysis stage can evolve independently.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Knowledge score (SC0, range 0-16)
+# -----------------------------------------------------------------------------
+knowledge:
+  score_column: SC0
+  score_min: 0
+  score_max: 16
+  # How to split respondents into knowledge groups for Objective 3.
+  grouping: tertile          # tertile | median | custom
+  custom_cutoffs: []         # used only when grouping == custom, e.g. [6, 11]
+  labels:
+    low: "Conocimiento bajo"
+    mid: "Conocimiento medio"
+    high: "Conocimiento alto"
+
+# -----------------------------------------------------------------------------
+# Caffeine intake thresholds (mg/day)
+# -----------------------------------------------------------------------------
+caffeine:
+  recommended_daily_limit_mg: 400   # EFSA/FDA healthy-adult guidance
+  flag_exceeds_limit: true          # derive supera_limite_400mg
+
+# -----------------------------------------------------------------------------
+# Hypothesis testing
+# -----------------------------------------------------------------------------
+stats:
+  alpha: 0.05
+  # Correlation method for H1 (knowledge vs. caffeine mg/day).
+  # Spearman is the default given likely non-normal, skewed consumption data.
+  correlation_method: spearman      # spearman | pearson | both
+  # Group comparison test for high vs. low knowledge consumption.
+  group_test: mannwhitney           # mannwhitney | ttest | auto
+  normality_test: shapiro           # used when group_test == auto
+  multiple_comparison_correction: none   # none | bonferroni | fdr_bh
+
+# -----------------------------------------------------------------------------
+# Control / covariate variables for exploratory models
+# -----------------------------------------------------------------------------
+covariates:
+  - edad            # Q3
+  - genero          # Q4
+  - carrera         # Q5
+  - ano_estudio     # Q6
+  - apoyo_financiero # Q8
+  - problemas_sueno  # Q75
+  - ansiedad         # Q76
+
+# -----------------------------------------------------------------------------
+# Reproducibility
+# -----------------------------------------------------------------------------
+random_seed: 42

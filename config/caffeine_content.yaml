@@ -1,0 +1,60 @@
+# =============================================================================
+# Caffeine content reference (mg per serving as defined in the survey)
+# =============================================================================
+# Keys match the semantic count variables in column_map.yaml (groups section).
+# Each beverage count is multiplied by its mg value to build cafeina_mg_dia.
+#
+# STATUS: INITIAL ESTIMATES - needs_verification: true
+# These are placeholder values from general/manufacturer references. Per the
+# plan, rigorous sourcing of Chilean-market values (Red Bull, Monster, Score,
+# Nescafé, etc.) is a deferred task. Verify against product labels / literature
+# before reporting final caffeine totals in the thesis. Update `source` notes
+# as values are confirmed.
+# =============================================================================
+
+needs_verification: true
+unit: mg_per_serving
+
+energy_drinks:
+  be_redbull_250: 80      # Red Bull 250 ml standard
+  be_redbull_355: 114     # Red Bull 355 ml
+  be_redbull_473: 151     # Red Bull 473 ml mega
+  be_monster_trad: 160    # Monster 473 ml (con azúcar)
+  be_monster_mango: 160   # Mango Loco / Pipeline Punch 473 ml
+  be_monster_otro: 150    # Ultra / Ripper / Aussie Lemonade (sin azúcar)
+  be_score_original: 160  # Score Original / Bubble gum / Fruit punch / Gorrilla
+  be_score_gorrilla_zero: 160
+  be_score_mango: 160
+  be_score_mojito: 160
+
+coffee:
+  cafe_nescafe: 60        # one teaspoon Nescafé Tradición
+  cafe_filtrado: 95       # filtered coffee, ~250 ml cup
+  cafe_espresso: 63       # single espresso shot
+  cafe_descafeinado: 3    # decaf
+
+tea:
+  te_negro: 47            # black tea, 250 ml
+  te_verde: 28            # green tea, 250 ml
+  te_mate: 35             # mate per round/cup (highly variable)
+  te_hierba: 0            # herbal tea / other (assume caffeine-free)
+
+soda:
+  coca_normal_lata350: 34
+  coca_normal_lata220: 21
+  coca_normal_botella591: 57
+  coca_normal_vaso200: 19
+  coca_cero_lata350: 34
+  coca_cero_lata220: 21
+  coca_cero_botella591: 57
+  coca_cero_vaso200: 19
+  coca_light_lata350: 46   # Diet/Light tends to be higher per ml
+  coca_light_lata220: 29
+  coca_light_botella591: 77
+  coca_light_vaso200: 26
+
+bars:
+  barras_proteina: 80      # Marley Coffee-style bar (placeholder, verify)
+
+# Pills (Q52/Q53) and "other forms" (Q54) are free text; parse case-by-case in
+# the scoring notebook rather than via a fixed multiplier.
