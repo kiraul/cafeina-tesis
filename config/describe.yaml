@@ -1,0 +1,148 @@
+# Descriptive statistics configuration for Cafeína Tesis.
+
+caffeine_key: config/caffeine_key.yaml
+
+input:
+  responses_path: data/intake/responses_with_intake.csv
+  encoding: utf-8-sig
+
+output:
+  dir: data/describe
+  summary_file: summary.json
+  report_file: describe_report.md
+  tables_dir: tables
+
+thresholds:
+  exceeds_400mg: 400
+  exceeds_200mg: 200
+  career_top_n: 10
+
+columns:
+  age: QID3_TEXT
+  gender: QID4
+  career: QID5
+  year_of_study: QID6
+  transport: QID7
+  financial_support: QID8
+  caffeine_budget: QID9
+  duration: duration
+
+  attitudes:
+    - QID13_5
+    - QID13_6
+    - QID13_7
+  self_perceived_intake: QID91
+  self_informedness: QID14
+  quiz_confidence: QID38
+  seen_labels: QID37
+  labels_recalled: QID36
+
+  consumption_gates:
+    energy_drinks: QID39
+    coffee: QID43
+    tea: QID45
+    soda: QID47
+    protein_bars: QID50
+    pills: QID52
+    other: QID54
+
+  energy_drink_brands: QID42
+  bedtime_within_6h: QID72
+  situations_energy_drinks: QID73
+  situations_coffee_tea: QID90
+  motives_energy_drinks: QID74
+  motives_coffee_tea: QID89
+
+  health:
+    conditions: QID75
+    sleep_problems: QID76
+    anxiety_stress: QID78
+    adverse_effects: QID82
+    withdrawal: QID83
+
+  quiz_score: SC_3Jkll3AwFeoEZJc
+  quiz_score_max: 16
+
+  intake:
+    total: daily_caffeine_mg
+    additional_total: additional_caffeine_mg
+    high_day_total: high_day_caffeine_mg
+    energy_drinks: energy_drink_mg
+    coffee: coffee_mg
+    tea: tea_mg
+    soda: soda_mg
+    other: other_mg
+    additional_energy_drinks: additional_energy_drink_mg
+    additional_coffee: additional_coffee_mg
+    additional_tea: additional_tea_mg
+    additional_soda: additional_soda_mg
+    additional_other: additional_other_mg
+    exceeds_400mg: exceeds_400mg
+    exceeds_200mg: exceeds_200mg
+    high_day_exceeds_400mg: high_day_exceeds_400mg
+    high_day_exceeds_200mg: high_day_exceeds_200mg
+    sources_used: caffeine_sources_used
+
+# Validated against Qualtrics SC_3Jkll3AwFeoEZJc (max 16).
+quiz_answer_key:
+  QID15: "50 - 90 mg"
+  QID17: "80 mg"
+  QID18: "48 mg"
+  QID22: "35 mg"
+  QID23: "155 mg"
+  QID24: "Un café grande (475 ml)"
+  QID84: "Una lata de Score"
+  QID26: "Una taza de té negro (250 ml)"
+  QID27: "Falso"
+  QID28: "Verdadero"
+  QID29: "400 mg"
+  QID30: "Creatinina"
+  QID31: "Un hombre con problemas cardiovasculares"
+  QID32: "Reducir la duración del sueño"
+  QID33: "Verdadero"
+  QID34: "Atrofia muscular"
+  QID35: "Verdadero"
+  QID87: "Falso"
+
+quiz_domains:
+  caffeine_content:
+    - QID15
+    - QID17
+    - QID18
+    - QID22
+    - QID23
+  comparative_potency:
+    - QID24
+    - QID84
+    - QID26
+  safety_risk:
+    - QID27
+    - QID28
+    - QID29
+    - QID31
+    - QID32
+    - QID33
+    - QID34
+    - QID35
+  ingredients_myths:
+    - QID30
+    - QID87
+
+likert_agreement_values:
+  - "De acuerdo"
+  - "Totalmente de acuerdo"
+
+stratifiers:
+  knowledge_tertiles: SC_3Jkll3AwFeoEZJc
+  self_informedness: QID14
+  gender: QID4
+  year_of_study: QID6
+  caffeine_budget: QID9
+
+counterfactual_gates:
+  more_energy_drinks: QID1220291104
+  more_coffee: QID1220291107
+  more_tea: QID1220291109
+  more_soda: QID1220291111
+  more_protein_bars: QID1220291114
+  more_pills: QID1220291116

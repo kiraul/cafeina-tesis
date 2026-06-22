@@ -1,0 +1,8 @@
+variable,value,n,pct,valid_n
+soda_variant,Cero/sin azucár,150,57.03,263
+soda_variant,"Cero/sin azucár,Light",12,4.56,263
+soda_variant,Light,14,5.32,263
+soda_variant,Normal,58,22.05,263
+soda_variant,"Normal,Cero/sin azucár",21,7.98,263
+soda_variant,"Normal,Cero/sin azucár,Light",7,2.66,263
+soda_variant,"Normal,Light",1,0.38,263

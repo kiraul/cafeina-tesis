@@ -1,0 +1,7 @@
+variable,option,n,pct_of_valid,valid_n
+transport,Metro,366,86.94,421
+transport,Micro,201,47.74,421
+transport,Auto,85,20.19,421
+transport,Caminar,64,15.2,421
+transport,Otro,7,1.66,421
+transport,Bicicleta,2,0.48,421

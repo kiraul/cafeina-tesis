@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+soda_mg,422,35.22,65.9,0.0,0.0,35.0,35.0,0.0,543.0

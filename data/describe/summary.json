@@ -1,0 +1,2546 @@
+{
+  "generated_at": "2026-06-22T05:47:09.432907+00:00",
+  "input_path": "data/intake/responses_with_intake.csv",
+  "n": 422,
+  "highlights": {
+    "demographics": {
+      "age": {
+        "variable": "age",
+        "n": 421,
+        "mean": 20.62,
+        "sd": 2.07,
+        "median": 20.0,
+        "q1": 19.0,
+        "q3": 22.0,
+        "iqr": 3.0,
+        "min": 18.0,
+        "max": 32.0
+      }
+    },
+    "intake": {
+      "mean_daily_caffeine_mg": 254.3,
+      "median_daily_caffeine_mg": 192.0,
+      "pct_exceeds_400mg": 19.43,
+      "pct_exceeds_200mg": 46.92,
+      "pct_any_consumer": 96.92,
+      "mean_additional_caffeine_mg": 163.46,
+      "median_additional_caffeine_mg": 65.0,
+      "mean_high_day_caffeine_mg": 417.77,
+      "median_high_day_caffeine_mg": 308.0,
+      "pct_high_day_exceeds_400mg": 39.34,
+      "pct_high_day_exceeds_200mg": 60.43
+    },
+    "knowledge": {
+      "mean_quiz_score": 8.33,
+      "max_score": 16,
+      "pct_correct_mean": 52.09
+    }
+  },
+  "table_files": [
+    "tables/adverse_by_energy_drink_use.csv",
+    "tables/adverse_effects.csv",
+    "tables/age_summary.csv",
+    "tables/anxiety_stress.csv",
+    "tables/attitude_QID13_5.csv",
+    "tables/attitude_QID13_5_agreement.csv",
+    "tables/attitude_QID13_6.csv",
+    "tables/attitude_QID13_6_agreement.csv",
+    "tables/attitude_QID13_7.csv",
+    "tables/attitude_QID13_7_agreement.csv",
+    "tables/bedtime_within_6h.csv",
+    "tables/beverage_counts_among_consumers.csv",
+    "tables/by_caffeine_budget.csv",
+    "tables/by_gender.csv",
+    "tables/by_knowledge_tertile.csv",
+    "tables/by_self_informedness.csv",
+    "tables/by_year_of_study.csv",
+    "tables/caffeine_budget.csv",
+    "tables/career.csv",
+    "tables/consumption_typology.csv",
+    "tables/counterfactual_would_consume_more.csv",
+    "tables/energy_drink_brands.csv",
+    "tables/exceedance.csv",
+    "tables/financial_support.csv",
+    "tables/gate_prevalence.csv",
+    "tables/gender.csv",
+    "tables/health_conditions.csv",
+    "tables/intake_additional_caffeine_mg.csv",
+    "tables/intake_additional_coffee_mg.csv",
+    "tables/intake_additional_energy_drink_mg.csv",
+    "tables/intake_additional_other_mg.csv",
+    "tables/intake_additional_soda_mg.csv",
+    "tables/intake_additional_tea_mg.csv",
+    "tables/intake_coffee_mg.csv",
+    "tables/intake_daily_caffeine_mg.csv",
+    "tables/intake_energy_drink_mg.csv",
+    "tables/intake_high_day_caffeine_mg.csv",
+    "tables/intake_other_mg.csv",
+    "tables/intake_soda_mg.csv",
+    "tables/intake_tea_mg.csv",
+    "tables/labels_recalled.csv",
+    "tables/motives_coffee_tea.csv",
+    "tables/motives_energy_drinks.csv",
+    "tables/perceived_vs_intake_tertile.csv",
+    "tables/quiz_confidence.csv",
+    "tables/quiz_domains.csv",
+    "tables/quiz_items.csv",
+    "tables/quiz_total.csv",
+    "tables/sample_size.csv",
+    "tables/section_completion.csv",
+    "tables/seen_labels.csv",
+    "tables/self_informedness.csv",
+    "tables/situations_coffee_tea.csv",
+    "tables/situations_energy_drinks.csv",
+    "tables/sleep_problems.csv",
+    "tables/soda_variant_preference.csv",
+    "tables/sources_used.csv",
+    "tables/survey_duration.csv",
+    "tables/transport.csv",
+    "tables/withdrawal.csv",
+    "tables/year_of_study.csv"
+  ],
+  "tables": {
+    "age_summary": [
+      {
+        "variable": "age_years",
+        "n": 421,
+        "mean": 20.62,
+        "sd": 2.07,
+        "median": 20.0,
+        "q1": 19.0,
+        "q3": 22.0,
+        "iqr": 3.0,
+        "min": 18.0,
+        "max": 32.0
+      }
+    ],
+    "gender": [
+      {
+        "variable": "gender",
+        "value": "Hombre",
+        "n": 155,
+        "pct": 36.82,
+        "valid_n": 421
+      },
+      {
+        "variable": "gender",
+        "value": "Mujer",
+        "n": 255,
+        "pct": 60.57,
+        "valid_n": 421
+      },
+      {
+        "variable": "gender",
+        "value": "Otro",
+        "n": 11,
+        "pct": 2.61,
+        "valid_n": 421
+      }
+    ],
+    "year_of_study": [
+      {
+        "variable": "year_of_study",
+        "value": "1",
+        "n": 131,
+        "pct": 31.04,
+        "valid_n": 422
+      },
+      {
+        "variable": "year_of_study",
+        "value": "2",
+        "n": 66,
+        "pct": 15.64,
+        "valid_n": 422
+      },
+      {
+        "variable": "year_of_study",
+        "value": "3",
+        "n": 87,
+        "pct": 20.62,
+        "valid_n": 422
+      },
+      {
+        "variable": "year_of_study",
+        "value": "4",
+        "n": 78,
+        "pct": 18.48,
+        "valid_n": 422
+      },
+      {
+        "variable": "year_of_study",
+        "value": "5",
+        "n": 30,
+        "pct": 7.11,
+        "valid_n": 422
+      },
+      {
+        "variable": "year_of_study",
+        "value": "6",
+        "n": 29,
+        "pct": 6.87,
+        "valid_n": 422
+      },
+      {
+        "variable": "year_of_study",
+        "value": "7+",
+        "n": 1,
+        "pct": 0.24,
+        "valid_n": 422
+      }
+    ],
+    "caffeine_budget": [
+      {
+        "variable": "caffeine_budget",
+        "value": "No sé",
+        "n": 11,
+        "pct": 2.61,
+        "valid_n": 422
+      },
+      {
+        "variable": "caffeine_budget",
+        "value": "No tengo un presupuesto en general",
+        "n": 136,
+        "pct": 32.23,
+        "valid_n": 422
+      },
+      {
+        "variable": "caffeine_budget",
+        "value": "No, no hay suficiente dinero en el presupuesto para esos",
+        "n": 36,
+        "pct": 8.53,
+        "valid_n": 422
+      },
+      {
+        "variable": "caffeine_budget",
+        "value": "Sí, suficiente para su consumo diario/frecuente",
+        "n": 116,
+        "pct": 27.49,
+        "valid_n": 422
+      },
+      {
+        "variable": "caffeine_budget",
+        "value": "Sí, suficiente para tenerlo como lujo de vez en cuando",
+        "n": 123,
+        "pct": 29.15,
+        "valid_n": 422
+      }
+    ],
+    "career": [
+      {
+        "variable": "career",
+        "value": "Ingeniería",
+        "n": 76,
+        "pct": 18.05,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "Agronomía",
+        "n": 45,
+        "pct": 10.69,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "Ingeniería Comercial",
+        "n": 23,
+        "pct": 5.46,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "College Ciencias Sociales",
+        "n": 22,
+        "pct": 5.23,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "Medicina Veterinaria",
+        "n": 21,
+        "pct": 4.99,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "Pedagogía en Inglés para Educación Básica y Media",
+        "n": 19,
+        "pct": 4.51,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "Pedagogía en Educación General Básica",
+        "n": 18,
+        "pct": 4.28,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "Psicología",
+        "n": 18,
+        "pct": 4.28,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "Administración Pública",
+        "n": 16,
+        "pct": 3.8,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "Química y Farmacia",
+        "n": 15,
+        "pct": 3.56,
+        "valid_n": 421
+      },
+      {
+        "variable": "career",
+        "value": "Other",
+        "n": 148,
+        "pct": 35.15,
+        "valid_n": 421
+      }
+    ],
+    "transport": [
+      {
+        "variable": "transport",
+        "option": "Metro",
+        "n": 366,
+        "pct_of_valid": 86.94,
+        "valid_n": 421
+      },
+      {
+        "variable": "transport",
+        "option": "Micro",
+        "n": 201,
+        "pct_of_valid": 47.74,
+        "valid_n": 421
+      },
+      {
+        "variable": "transport",
+        "option": "Auto",
+        "n": 85,
+        "pct_of_valid": 20.19,
+        "valid_n": 421
+      },
+      {
+        "variable": "transport",
+        "option": "Caminar",
+        "n": 64,
+        "pct_of_valid": 15.2,
+        "valid_n": 421
+      },
+      {
+        "variable": "transport",
+        "option": "Otro",
+        "n": 7,
+        "pct_of_valid": 1.66,
+        "valid_n": 421
+      },
+      {
+        "variable": "transport",
+        "option": "Bicicleta",
+        "n": 2,
+        "pct_of_valid": 0.48,
+        "valid_n": 421
+      }
+    ],
+    "financial_support": [
+      {
+        "variable": "financial_support",
+        "option": "Gratuidad",
+        "n": 147,
+        "pct_of_valid": 35.0,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "Ninguno-- el apoyo económico de mi familia paga para mis estudios completamente",
+        "n": 142,
+        "pct_of_valid": 33.81,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "Beca (JUNAEB",
+        "n": 127,
+        "pct_of_valid": 30.24,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "Bicentenario",
+        "n": 127,
+        "pct_of_valid": 30.24,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "Nuevo Milenio...)",
+        "n": 127,
+        "pct_of_valid": 30.24,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "Crédito estudiantil (CAE",
+        "n": 86,
+        "pct_of_valid": 20.48,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "FSCU...)",
+        "n": 86,
+        "pct_of_valid": 20.48,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "Apoyo familiar (parcial)",
+        "n": 47,
+        "pct_of_valid": 11.19,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "Trabajo personal durante mis estudios",
+        "n": 19,
+        "pct_of_valid": 4.52,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "Ahorros propios",
+        "n": 15,
+        "pct_of_valid": 3.57,
+        "valid_n": 420
+      },
+      {
+        "variable": "financial_support",
+        "option": "No sé",
+        "n": 8,
+        "pct_of_valid": 1.9,
+        "valid_n": 420
+      }
+    ],
+    "survey_duration": [
+      {
+        "variable": "duration_seconds",
+        "n": 422,
+        "mean": 2216.2,
+        "sd": 15410.08,
+        "median": 681.5,
+        "q1": 514.5,
+        "q3": 947.5,
+        "iqr": 433.0,
+        "min": 249.0,
+        "max": 260145.0
+      }
+    ],
+    "section_completion": [
+      {
+        "section": "demographics",
+        "min_answers": 3,
+        "mean_answered": 6.99
+      },
+      {
+        "section": "knowledge",
+        "min_answers": 7,
+        "mean_answered": 21.85
+      },
+      {
+        "section": "consumption_gates",
+        "min_answers": 2,
+        "mean_answered": 7.06
+      },
+      {
+        "section": "context",
+        "min_answers": 3,
+        "mean_answered": 5.64
+      }
+    ],
+    "sample_size": [
+      {
+        "n": 422
+      }
+    ],
+    "gate_prevalence": [
+      {
+        "source": "energy_drinks",
+        "column": "QID39",
+        "valid_n": 416,
+        "yes_n": 195,
+        "yes_pct": 46.88
+      },
+      {
+        "source": "coffee",
+        "column": "QID43",
+        "valid_n": 412,
+        "yes_n": 319,
+        "yes_pct": 77.43
+      },
+      {
+        "source": "tea",
+        "column": "QID45",
+        "valid_n": 400,
+        "yes_n": 294,
+        "yes_pct": 73.5
+      },
+      {
+        "source": "soda",
+        "column": "QID47",
+        "valid_n": 396,
+        "yes_n": 265,
+        "yes_pct": 66.92
+      },
+      {
+        "source": "protein_bars",
+        "column": "QID50",
+        "valid_n": 391,
+        "yes_n": 21,
+        "yes_pct": 5.37
+      },
+      {
+        "source": "pills",
+        "column": "QID52",
+        "valid_n": 389,
+        "yes_n": 6,
+        "yes_pct": 1.54
+      },
+      {
+        "source": "other",
+        "column": "QID54",
+        "valid_n": 386,
+        "yes_n": 12,
+        "yes_pct": 3.11
+      }
+    ],
+    "consumption_typology": [
+      {
+        "variable": "consumption_typology",
+        "value": "Coffee/tea only (no energy drinks)",
+        "n": 201,
+        "pct": 47.63,
+        "valid_n": 422
+      },
+      {
+        "variable": "consumption_typology",
+        "value": "Energy drinks only",
+        "n": 12,
+        "pct": 2.84,
+        "valid_n": 422
+      },
+      {
+        "variable": "consumption_typology",
+        "value": "Mixed sources",
+        "n": 196,
+        "pct": 46.45,
+        "valid_n": 422
+      },
+      {
+        "variable": "consumption_typology",
+        "value": "No caffeine sources",
+        "n": 13,
+        "pct": 3.08,
+        "valid_n": 422
+      }
+    ],
+    "intake_daily_caffeine_mg": [
+      {
+        "variable": "daily_caffeine_mg",
+        "n": 422,
+        "mean": 254.3,
+        "sd": 254.29,
+        "median": 192.0,
+        "q1": 76.5,
+        "q3": 350.0,
+        "iqr": 273.5,
+        "min": 0.0,
+        "max": 1391.0
+      }
+    ],
+    "intake_additional_caffeine_mg": [
+      {
+        "variable": "additional_caffeine_mg",
+        "n": 422,
+        "mean": 163.46,
+        "sd": 246.39,
+        "median": 65.0,
+        "q1": 0.0,
+        "q3": 248.0,
+        "iqr": 248.0,
+        "min": 0.0,
+        "max": 2064.0
+      }
+    ],
+    "intake_high_day_caffeine_mg": [
+      {
+        "variable": "high_day_caffeine_mg",
+        "n": 422,
+        "mean": 417.77,
+        "sd": 438.67,
+        "median": 308.0,
+        "q1": 115.25,
+        "q3": 561.5,
+        "iqr": 446.25,
+        "min": 0.0,
+        "max": 3303.0
+      }
+    ],
+    "intake_energy_drink_mg": [
+      {
+        "variable": "energy_drink_mg",
+        "n": 422,
+        "mean": 66.26,
+        "sd": 142.66,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 80.0,
+        "iqr": 80.0,
+        "min": 0.0,
+        "max": 1043.0
+      }
+    ],
+    "intake_coffee_mg": [
+      {
+        "variable": "coffee_mg",
+        "n": 422,
+        "mean": 94.28,
+        "sd": 110.39,
+        "median": 65.0,
+        "q1": 0.0,
+        "q3": 130.0,
+        "iqr": 130.0,
+        "min": 0.0,
+        "max": 700.0
+      }
+    ],
+    "intake_tea_mg": [
+      {
+        "variable": "tea_mg",
+        "n": 422,
+        "mean": 54.49,
+        "sd": 97.98,
+        "median": 30.0,
+        "q1": 0.0,
+        "q3": 78.0,
+        "iqr": 78.0,
+        "min": 0.0,
+        "max": 1204.0
+      }
+    ],
+    "intake_soda_mg": [
+      {
+        "variable": "soda_mg",
+        "n": 422,
+        "mean": 35.22,
+        "sd": 65.9,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 35.0,
+        "iqr": 35.0,
+        "min": 0.0,
+        "max": 543.0
+      }
+    ],
+    "intake_other_mg": [
+      {
+        "variable": "other_mg",
+        "n": 422,
+        "mean": 4.05,
+        "sd": 35.12,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0,
+        "min": 0.0,
+        "max": 650.0
+      }
+    ],
+    "intake_additional_energy_drink_mg": [
+      {
+        "variable": "additional_energy_drink_mg",
+        "n": 422,
+        "mean": 61.48,
+        "sd": 144.44,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 80.0,
+        "iqr": 80.0,
+        "min": 0.0,
+        "max": 1439.0
+      }
+    ],
+    "intake_additional_coffee_mg": [
+      {
+        "variable": "additional_coffee_mg",
+        "n": 422,
+        "mean": 53.0,
+        "sd": 110.62,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 65.0,
+        "iqr": 65.0,
+        "min": 0.0,
+        "max": 750.0
+      }
+    ],
+    "intake_additional_tea_mg": [
+      {
+        "variable": "additional_tea_mg",
+        "n": 422,
+        "mean": 27.86,
+        "sd": 86.98,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0,
+        "min": 0.0,
+        "max": 1204.0
+      }
+    ],
+    "intake_additional_soda_mg": [
+      {
+        "variable": "additional_soda_mg",
+        "n": 422,
+        "mean": 17.89,
+        "sd": 54.83,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0,
+        "min": 0.0,
+        "max": 734.0
+      }
+    ],
+    "intake_additional_other_mg": [
+      {
+        "variable": "additional_other_mg",
+        "n": 422,
+        "mean": 3.23,
+        "sd": 34.11,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0,
+        "min": 0.0,
+        "max": 650.0
+      }
+    ],
+    "exceedance": [
+      {
+        "measure": "daily_average",
+        "threshold_mg": 400,
+        "scope": "full_sample",
+        "n": 422,
+        "exceeded_n": 82,
+        "pct": 19.43
+      },
+      {
+        "measure": "daily_average",
+        "threshold_mg": 400,
+        "scope": "consumers_only",
+        "n": 409,
+        "exceeded_n": 82,
+        "pct": 20.05
+      },
+      {
+        "measure": "daily_average",
+        "threshold_mg": 200,
+        "scope": "full_sample",
+        "n": 422,
+        "exceeded_n": 198,
+        "pct": 46.92
+      },
+      {
+        "measure": "daily_average",
+        "threshold_mg": 200,
+        "scope": "consumers_only",
+        "n": 409,
+        "exceeded_n": 198,
+        "pct": 48.41
+      },
+      {
+        "measure": "high_day_total",
+        "threshold_mg": 400,
+        "scope": "full_sample",
+        "n": 422,
+        "exceeded_n": 166,
+        "pct": 39.34
+      },
+      {
+        "measure": "high_day_total",
+        "threshold_mg": 400,
+        "scope": "consumers_only",
+        "n": 409,
+        "exceeded_n": 166,
+        "pct": 40.59
+      },
+      {
+        "measure": "high_day_total",
+        "threshold_mg": 200,
+        "scope": "full_sample",
+        "n": 422,
+        "exceeded_n": 255,
+        "pct": 60.43
+      },
+      {
+        "measure": "high_day_total",
+        "threshold_mg": 200,
+        "scope": "consumers_only",
+        "n": 409,
+        "exceeded_n": 255,
+        "pct": 62.35
+      }
+    ],
+    "sources_used": [
+      {
+        "variable": "caffeine_sources_used",
+        "n": 422,
+        "mean": 2.64,
+        "sd": 1.12,
+        "median": 3.0,
+        "q1": 2.0,
+        "q3": 3.0,
+        "iqr": 1.0,
+        "min": 0.0,
+        "max": 6.0
+      }
+    ],
+    "energy_drink_brands": [
+      {
+        "variable": "energy_drink_brands",
+        "option": "Red Bull",
+        "n": 117,
+        "pct_of_valid": 61.26,
+        "valid_n": 191
+      },
+      {
+        "variable": "energy_drink_brands",
+        "option": "Monster",
+        "n": 103,
+        "pct_of_valid": 53.93,
+        "valid_n": 191
+      },
+      {
+        "variable": "energy_drink_brands",
+        "option": "Score",
+        "n": 75,
+        "pct_of_valid": 39.27,
+        "valid_n": 191
+      }
+    ],
+    "bedtime_within_6h": [
+      {
+        "variable": "bedtime_within_6h",
+        "value": "No",
+        "n": 181,
+        "pct": 50.84,
+        "valid_n": 356
+      },
+      {
+        "variable": "bedtime_within_6h",
+        "value": "Sí",
+        "n": 175,
+        "pct": 49.16,
+        "valid_n": 356
+      }
+    ],
+    "situations_energy_drinks": [
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Nunca tomo bebidas energéticas",
+        "n": 146,
+        "pct_of_valid": 41.48,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "En campus para estudiar/trabajar",
+        "n": 106,
+        "pct_of_valid": 30.11,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Afuera de campus para estudiar/trabajar",
+        "n": 92,
+        "pct_of_valid": 26.14,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Para un trasnoche",
+        "n": 92,
+        "pct_of_valid": 26.14,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Cuando sale a carretear-- Mezclado con alcohol",
+        "n": 80,
+        "pct_of_valid": 22.73,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Cuando sale a carretear-- Sola (sin mezclar con alcohol)",
+        "n": 45,
+        "pct_of_valid": 12.78,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Para deportes/el gimnasio",
+        "n": 37,
+        "pct_of_valid": 10.51,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Socialmente afuera de campus",
+        "n": 37,
+        "pct_of_valid": 10.51,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "En campus socialmente",
+        "n": 36,
+        "pct_of_valid": 10.23,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "En la mañana",
+        "n": 36,
+        "pct_of_valid": 10.23,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Con otras comidas",
+        "n": 19,
+        "pct_of_valid": 5.4,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Otro",
+        "n": 12,
+        "pct_of_valid": 3.41,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_energy_drinks",
+        "option": "Durante once",
+        "n": 10,
+        "pct_of_valid": 2.84,
+        "valid_n": 352
+      }
+    ],
+    "situations_coffee_tea": [
+      {
+        "variable": "situations_coffee_tea",
+        "option": "En la mañana",
+        "n": 239,
+        "pct_of_valid": 67.9,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Durante once",
+        "n": 203,
+        "pct_of_valid": 57.67,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "En campus para estudiar/trabajar",
+        "n": 150,
+        "pct_of_valid": 42.61,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Afuera de campus para estudiar/trabajar",
+        "n": 122,
+        "pct_of_valid": 34.66,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Para un trasnoche",
+        "n": 102,
+        "pct_of_valid": 28.98,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "En campus socialmente",
+        "n": 101,
+        "pct_of_valid": 28.69,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Con otras comidas",
+        "n": 81,
+        "pct_of_valid": 23.01,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Socialmente afuera de campus",
+        "n": 72,
+        "pct_of_valid": 20.45,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Nunca tomo café o té",
+        "n": 33,
+        "pct_of_valid": 9.38,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Cuando sale a carretear-- Sola (sin mezclar con alcohol)",
+        "n": 18,
+        "pct_of_valid": 5.11,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Para deportes/el gimnasio",
+        "n": 16,
+        "pct_of_valid": 4.55,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Cuando sale a carretear-- Mezclado con alcohol",
+        "n": 13,
+        "pct_of_valid": 3.69,
+        "valid_n": 352
+      },
+      {
+        "variable": "situations_coffee_tea",
+        "option": "Otro",
+        "n": 12,
+        "pct_of_valid": 3.41,
+        "valid_n": 352
+      }
+    ],
+    "motives_energy_drinks": [
+      {
+        "variable": "motives_energy_drinks",
+        "option": "Nunca tomo bebidas energéticas",
+        "n": 151,
+        "pct_of_valid": 43.39,
+        "valid_n": 348
+      },
+      {
+        "variable": "motives_energy_drinks",
+        "option": "Sentir más despierta",
+        "n": 130,
+        "pct_of_valid": 37.36,
+        "valid_n": 348
+      },
+      {
+        "variable": "motives_energy_drinks",
+        "option": "Aumentar el enfoque/rendimiento académico",
+        "n": 112,
+        "pct_of_valid": 32.18,
+        "valid_n": 348
+      },
+      {
+        "variable": "motives_energy_drinks",
+        "option": "Tienen buen sabor",
+        "n": 100,
+        "pct_of_valid": 28.74,
+        "valid_n": 348
+      },
+      {
+        "variable": "motives_energy_drinks",
+        "option": "Mejor rendimiento atlético",
+        "n": 26,
+        "pct_of_valid": 7.47,
+        "valid_n": 348
+      },
+      {
+        "variable": "motives_energy_drinks",
+        "option": "Estar con mejor animo",
+        "n": 24,
+        "pct_of_valid": 6.9,
+        "valid_n": 348
+      },
+      {
+        "variable": "motives_energy_drinks",
+        "option": "El estético",
+        "n": 9,
+        "pct_of_valid": 2.59,
+        "valid_n": 348
+      },
+      {
+        "variable": "motives_energy_drinks",
+        "option": "Otro",
+        "n": 9,
+        "pct_of_valid": 2.59,
+        "valid_n": 348
+      },
+      {
+        "variable": "motives_energy_drinks",
+        "option": "Beneficios positivos para la salud",
+        "n": 4,
+        "pct_of_valid": 1.15,
+        "valid_n": 348
+      }
+    ],
+    "motives_coffee_tea": [
+      {
+        "variable": "motives_coffee_tea",
+        "option": "Tienen buen sabor",
+        "n": 228,
+        "pct_of_valid": 66.67,
+        "valid_n": 342
+      },
+      {
+        "variable": "motives_coffee_tea",
+        "option": "Sentir más despierta",
+        "n": 155,
+        "pct_of_valid": 45.32,
+        "valid_n": 342
+      },
+      {
+        "variable": "motives_coffee_tea",
+        "option": "Aumentar el enfoque/rendimiento académico",
+        "n": 120,
+        "pct_of_valid": 35.09,
+        "valid_n": 342
+      },
+      {
+        "variable": "motives_coffee_tea",
+        "option": "Estar con mejor animo",
+        "n": 84,
+        "pct_of_valid": 24.56,
+        "valid_n": 342
+      },
+      {
+        "variable": "motives_coffee_tea",
+        "option": "Nunca tomo café o té",
+        "n": 43,
+        "pct_of_valid": 12.57,
+        "valid_n": 342
+      },
+      {
+        "variable": "motives_coffee_tea",
+        "option": "El estético",
+        "n": 29,
+        "pct_of_valid": 8.48,
+        "valid_n": 342
+      },
+      {
+        "variable": "motives_coffee_tea",
+        "option": "Beneficios positivos para la salud",
+        "n": 27,
+        "pct_of_valid": 7.89,
+        "valid_n": 342
+      },
+      {
+        "variable": "motives_coffee_tea",
+        "option": "Otro",
+        "n": 21,
+        "pct_of_valid": 6.14,
+        "valid_n": 342
+      },
+      {
+        "variable": "motives_coffee_tea",
+        "option": "Mejor rendimiento atlético",
+        "n": 14,
+        "pct_of_valid": 4.09,
+        "valid_n": 342
+      }
+    ],
+    "perceived_vs_intake_tertile": [
+      {
+        "perceived": "No tomó cafeína",
+        "intake_tertile": "Low",
+        "n": 37,
+        "pct_within_perceived": 74.0
+      },
+      {
+        "perceived": "No tomó cafeína",
+        "intake_tertile": "Medium",
+        "n": 12,
+        "pct_within_perceived": 24.0
+      },
+      {
+        "perceived": "No tomó cafeína",
+        "intake_tertile": "High",
+        "n": 1,
+        "pct_within_perceived": 2.0
+      },
+      {
+        "perceived": "Tomó mucha cafeína, pero no demasiado",
+        "intake_tertile": "Low",
+        "n": 12,
+        "pct_within_perceived": 12.24
+      },
+      {
+        "perceived": "Tomó mucha cafeína, pero no demasiado",
+        "intake_tertile": "Medium",
+        "n": 25,
+        "pct_within_perceived": 25.51
+      },
+      {
+        "perceived": "Tomó mucha cafeína, pero no demasiado",
+        "intake_tertile": "High",
+        "n": 61,
+        "pct_within_perceived": 62.24
+      },
+      {
+        "perceived": "Tomó más cafeína que el límite diario seguro",
+        "intake_tertile": "Low",
+        "n": 3,
+        "pct_within_perceived": 12.0
+      },
+      {
+        "perceived": "Tomó más cafeína que el límite diario seguro",
+        "intake_tertile": "Medium",
+        "n": 2,
+        "pct_within_perceived": 8.0
+      },
+      {
+        "perceived": "Tomó más cafeína que el límite diario seguro",
+        "intake_tertile": "High",
+        "n": 20,
+        "pct_within_perceived": 80.0
+      },
+      {
+        "perceived": "Tomó solo un poco de cafeína",
+        "intake_tertile": "Low",
+        "n": 49,
+        "pct_within_perceived": 46.23
+      },
+      {
+        "perceived": "Tomó solo un poco de cafeína",
+        "intake_tertile": "Medium",
+        "n": 40,
+        "pct_within_perceived": 37.74
+      },
+      {
+        "perceived": "Tomó solo un poco de cafeína",
+        "intake_tertile": "High",
+        "n": 17,
+        "pct_within_perceived": 16.04
+      },
+      {
+        "perceived": "Tomó una cantidad normal/seguro",
+        "intake_tertile": "Low",
+        "n": 40,
+        "pct_within_perceived": 28.37
+      },
+      {
+        "perceived": "Tomó una cantidad normal/seguro",
+        "intake_tertile": "Medium",
+        "n": 59,
+        "pct_within_perceived": 41.84
+      },
+      {
+        "perceived": "Tomó una cantidad normal/seguro",
+        "intake_tertile": "High",
+        "n": 42,
+        "pct_within_perceived": 29.79
+      }
+    ],
+    "quiz_total": [
+      {
+        "variable": "quiz_score",
+        "n": 422,
+        "mean": 8.33,
+        "sd": 3.01,
+        "median": 9.0,
+        "q1": 7.0,
+        "q3": 10.0,
+        "iqr": 3.0,
+        "min": 0.0,
+        "max": 16.0,
+        "max_score": 16,
+        "pct_correct_mean": 52.06
+      }
+    ],
+    "quiz_items": [
+      {
+        "item": "QID15",
+        "correct_answer": "50 - 90 mg",
+        "valid_n": 415,
+        "correct_n": 130,
+        "correct_pct": 31.33,
+        "no_se_pct": 38.31
+      },
+      {
+        "item": "QID17",
+        "correct_answer": "80 mg",
+        "valid_n": 422,
+        "correct_n": 49,
+        "correct_pct": 11.61,
+        "no_se_pct": 26.07
+      },
+      {
+        "item": "QID18",
+        "correct_answer": "48 mg",
+        "valid_n": 421,
+        "correct_n": 106,
+        "correct_pct": 25.18,
+        "no_se_pct": 26.6
+      },
+      {
+        "item": "QID22",
+        "correct_answer": "35 mg",
+        "valid_n": 421,
+        "correct_n": 139,
+        "correct_pct": 33.02,
+        "no_se_pct": 27.55
+      },
+      {
+        "item": "QID23",
+        "correct_answer": "155 mg",
+        "valid_n": 421,
+        "correct_n": 85,
+        "correct_pct": 20.19,
+        "no_se_pct": 33.02
+      },
+      {
+        "item": "QID24",
+        "correct_answer": "Un café grande (475 ml)",
+        "valid_n": 420,
+        "correct_n": 80,
+        "correct_pct": 19.05,
+        "no_se_pct": 12.86
+      },
+      {
+        "item": "QID84",
+        "correct_answer": "Una lata de Score",
+        "valid_n": 421,
+        "correct_n": 194,
+        "correct_pct": 46.08,
+        "no_se_pct": 14.49
+      },
+      {
+        "item": "QID26",
+        "correct_answer": "Una taza de té negro (250 ml)",
+        "valid_n": 422,
+        "correct_n": 130,
+        "correct_pct": 30.81,
+        "no_se_pct": 16.82
+      },
+      {
+        "item": "QID27",
+        "correct_answer": "Falso",
+        "valid_n": 422,
+        "correct_n": 226,
+        "correct_pct": 53.55,
+        "no_se_pct": 34.6
+      },
+      {
+        "item": "QID28",
+        "correct_answer": "Verdadero",
+        "valid_n": 421,
+        "correct_n": 298,
+        "correct_pct": 70.78,
+        "no_se_pct": 20.67
+      },
+      {
+        "item": "QID29",
+        "correct_answer": "400 mg",
+        "valid_n": 420,
+        "correct_n": 51,
+        "correct_pct": 12.14,
+        "no_se_pct": 37.62
+      },
+      {
+        "item": "QID30",
+        "correct_answer": "Creatinina",
+        "valid_n": 421,
+        "correct_n": 49,
+        "correct_pct": 11.64,
+        "no_se_pct": 30.88
+      },
+      {
+        "item": "QID31",
+        "correct_answer": "Un hombre con problemas cardiovasculares",
+        "valid_n": 419,
+        "correct_n": 342,
+        "correct_pct": 81.62,
+        "no_se_pct": 10.26
+      },
+      {
+        "item": "QID32",
+        "correct_answer": "Reducir la duración del sueño",
+        "valid_n": 421,
+        "correct_n": 319,
+        "correct_pct": 75.77,
+        "no_se_pct": 9.03
+      },
+      {
+        "item": "QID33",
+        "correct_answer": "Verdadero",
+        "valid_n": 419,
+        "correct_n": 351,
+        "correct_pct": 83.77,
+        "no_se_pct": 12.65
+      },
+      {
+        "item": "QID34",
+        "correct_answer": "Atrofia muscular",
+        "valid_n": 420,
+        "correct_n": 296,
+        "correct_pct": 70.48,
+        "no_se_pct": 15.24
+      },
+      {
+        "item": "QID35",
+        "correct_answer": "Verdadero",
+        "valid_n": 421,
+        "correct_n": 360,
+        "correct_pct": 85.51,
+        "no_se_pct": 11.88
+      },
+      {
+        "item": "QID87",
+        "correct_answer": "Falso",
+        "valid_n": 419,
+        "correct_n": 312,
+        "correct_pct": 74.46,
+        "no_se_pct": 17.18
+      }
+    ],
+    "quiz_domains": [
+      {
+        "domain": "caffeine_content",
+        "items": 5,
+        "mean_correct": 1.21,
+        "sd_correct": 1.11
+      },
+      {
+        "domain": "comparative_potency",
+        "items": 3,
+        "mean_correct": 0.96,
+        "sd_correct": 0.8
+      },
+      {
+        "domain": "safety_risk",
+        "items": 8,
+        "mean_correct": 5.32,
+        "sd_correct": 1.88
+      },
+      {
+        "domain": "ingredients_myths",
+        "items": 2,
+        "mean_correct": 0.86,
+        "sd_correct": 0.56
+      }
+    ],
+    "self_informedness": [
+      {
+        "variable": "self_informedness",
+        "value": "Extremadamente informado/a",
+        "n": 10,
+        "pct": 2.38,
+        "valid_n": 421
+      },
+      {
+        "variable": "self_informedness",
+        "value": "Moderadamente informado/a",
+        "n": 225,
+        "pct": 53.44,
+        "valid_n": 421
+      },
+      {
+        "variable": "self_informedness",
+        "value": "Muy informado/a",
+        "n": 55,
+        "pct": 13.06,
+        "valid_n": 421
+      },
+      {
+        "variable": "self_informedness",
+        "value": "Nada informado/a",
+        "n": 18,
+        "pct": 4.28,
+        "valid_n": 421
+      },
+      {
+        "variable": "self_informedness",
+        "value": "Poco informado/a",
+        "n": 113,
+        "pct": 26.84,
+        "valid_n": 421
+      }
+    ],
+    "quiz_confidence": [
+      {
+        "variable": "quiz_confidence",
+        "value": "Extremadamente seguro/a",
+        "n": 4,
+        "pct": 0.97,
+        "valid_n": 411
+      },
+      {
+        "variable": "quiz_confidence",
+        "value": "Moderadamente seguro/a",
+        "n": 203,
+        "pct": 49.39,
+        "valid_n": 411
+      },
+      {
+        "variable": "quiz_confidence",
+        "value": "Muy seguro/a",
+        "n": 26,
+        "pct": 6.33,
+        "valid_n": 411
+      },
+      {
+        "variable": "quiz_confidence",
+        "value": "Nada seguro/a",
+        "n": 27,
+        "pct": 6.57,
+        "valid_n": 411
+      },
+      {
+        "variable": "quiz_confidence",
+        "value": "Poco seguro/a",
+        "n": 151,
+        "pct": 36.74,
+        "valid_n": 411
+      }
+    ],
+    "attitude_QID13_5": [
+      {
+        "variable": "QID13_5",
+        "value": "De acuerdo",
+        "n": 182,
+        "pct": 43.33,
+        "valid_n": 420
+      },
+      {
+        "variable": "QID13_5",
+        "value": "En desacuerdo",
+        "n": 9,
+        "pct": 2.14,
+        "valid_n": 420
+      },
+      {
+        "variable": "QID13_5",
+        "value": "Neutral",
+        "n": 60,
+        "pct": 14.29,
+        "valid_n": 420
+      },
+      {
+        "variable": "QID13_5",
+        "value": "Totalmente de acuerdo",
+        "n": 159,
+        "pct": 37.86,
+        "valid_n": 420
+      },
+      {
+        "variable": "QID13_5",
+        "value": "Totalmente en desacuerdo",
+        "n": 10,
+        "pct": 2.38,
+        "valid_n": 420
+      }
+    ],
+    "attitude_QID13_5_agreement": [
+      {
+        "item": "QID13_5",
+        "valid_n": 420,
+        "agreement_n": 341,
+        "agreement_pct": 81.19
+      }
+    ],
+    "attitude_QID13_6": [
+      {
+        "variable": "QID13_6",
+        "value": "De acuerdo",
+        "n": 42,
+        "pct": 10.02,
+        "valid_n": 419
+      },
+      {
+        "variable": "QID13_6",
+        "value": "En desacuerdo",
+        "n": 203,
+        "pct": 48.45,
+        "valid_n": 419
+      },
+      {
+        "variable": "QID13_6",
+        "value": "Neutral",
+        "n": 126,
+        "pct": 30.07,
+        "valid_n": 419
+      },
+      {
+        "variable": "QID13_6",
+        "value": "Totalmente de acuerdo",
+        "n": 11,
+        "pct": 2.63,
+        "valid_n": 419
+      },
+      {
+        "variable": "QID13_6",
+        "value": "Totalmente en desacuerdo",
+        "n": 37,
+        "pct": 8.83,
+        "valid_n": 419
+      }
+    ],
+    "attitude_QID13_6_agreement": [
+      {
+        "item": "QID13_6",
+        "valid_n": 419,
+        "agreement_n": 53,
+        "agreement_pct": 12.65
+      }
+    ],
+    "attitude_QID13_7": [
+      {
+        "variable": "QID13_7",
+        "value": "De acuerdo",
+        "n": 161,
+        "pct": 38.52,
+        "valid_n": 418
+      },
+      {
+        "variable": "QID13_7",
+        "value": "En desacuerdo",
+        "n": 3,
+        "pct": 0.72,
+        "valid_n": 418
+      },
+      {
+        "variable": "QID13_7",
+        "value": "Neutral",
+        "n": 29,
+        "pct": 6.94,
+        "valid_n": 418
+      },
+      {
+        "variable": "QID13_7",
+        "value": "Totalmente de acuerdo",
+        "n": 219,
+        "pct": 52.39,
+        "valid_n": 418
+      },
+      {
+        "variable": "QID13_7",
+        "value": "Totalmente en desacuerdo",
+        "n": 6,
+        "pct": 1.44,
+        "valid_n": 418
+      }
+    ],
+    "attitude_QID13_7_agreement": [
+      {
+        "item": "QID13_7",
+        "valid_n": 418,
+        "agreement_n": 380,
+        "agreement_pct": 90.91
+      }
+    ],
+    "seen_labels": [
+      {
+        "variable": "seen_labels",
+        "value": "No",
+        "n": 112,
+        "pct": 27.25,
+        "valid_n": 411
+      },
+      {
+        "variable": "seen_labels",
+        "value": "No sé",
+        "n": 45,
+        "pct": 10.95,
+        "valid_n": 411
+      },
+      {
+        "variable": "seen_labels",
+        "value": "Sí",
+        "n": 254,
+        "pct": 61.8,
+        "valid_n": 411
+      }
+    ],
+    "labels_recalled": [
+      {
+        "variable": "labels_recalled",
+        "option": "Alto en azúcares (si no es una sin azúcar)",
+        "n": 230,
+        "pct_of_valid": 90.55,
+        "valid_n": 254
+      },
+      {
+        "variable": "labels_recalled",
+        "option": "No recomendable en embarazo ni lactancia",
+        "n": 187,
+        "pct_of_valid": 73.62,
+        "valid_n": 254
+      },
+      {
+        "variable": "labels_recalled",
+        "option": "No recomendable para menores de 15 años",
+        "n": 169,
+        "pct_of_valid": 66.54,
+        "valid_n": 254
+      },
+      {
+        "variable": "labels_recalled",
+        "option": "No recomendable para diabéticos",
+        "n": 91,
+        "pct_of_valid": 35.83,
+        "valid_n": 254
+      },
+      {
+        "variable": "labels_recalled",
+        "option": "No sé",
+        "n": 14,
+        "pct_of_valid": 5.51,
+        "valid_n": 254
+      }
+    ],
+    "health_conditions": [
+      {
+        "variable": "health_conditions",
+        "value": "Embarazo/lactancia",
+        "n": 2,
+        "pct": 0.57,
+        "valid_n": 349
+      },
+      {
+        "variable": "health_conditions",
+        "value": "Ninguna",
+        "n": 336,
+        "pct": 96.28,
+        "valid_n": 349
+      },
+      {
+        "variable": "health_conditions",
+        "value": "Problemas cardíacos",
+        "n": 11,
+        "pct": 3.15,
+        "valid_n": 349
+      }
+    ],
+    "sleep_problems": [
+      {
+        "variable": "sleep_problems",
+        "value": "No",
+        "n": 182,
+        "pct": 52.15,
+        "valid_n": 349
+      },
+      {
+        "variable": "sleep_problems",
+        "value": "Sí",
+        "n": 167,
+        "pct": 47.85,
+        "valid_n": 349
+      }
+    ],
+    "anxiety_stress": [
+      {
+        "variable": "anxiety_stress",
+        "value": "No",
+        "n": 172,
+        "pct": 49.28,
+        "valid_n": 349
+      },
+      {
+        "variable": "anxiety_stress",
+        "value": "Sí",
+        "n": 177,
+        "pct": 50.72,
+        "valid_n": 349
+      }
+    ],
+    "withdrawal": [
+      {
+        "variable": "withdrawal",
+        "value": "No siento ninguna diferencia significante",
+        "n": 129,
+        "pct": 37.07,
+        "valid_n": 348
+      },
+      {
+        "variable": "withdrawal",
+        "value": "No sé/no lo he pensado",
+        "n": 56,
+        "pct": 16.09,
+        "valid_n": 348
+      },
+      {
+        "variable": "withdrawal",
+        "value": "No tomo cafeína diariamente",
+        "n": 99,
+        "pct": 28.45,
+        "valid_n": 348
+      },
+      {
+        "variable": "withdrawal",
+        "value": "Sí, siento efectos de la abstinencia, como dolores de cabeza, fatiga o irritabilidad",
+        "n": 64,
+        "pct": 18.39,
+        "valid_n": 348
+      }
+    ],
+    "adverse_effects": [
+      {
+        "variable": "adverse_effects",
+        "option": "Molestias del estómago o problemas gastrointestinales (como acidez",
+        "n": 143,
+        "pct_of_valid": 51.44,
+        "valid_n": 278
+      },
+      {
+        "variable": "adverse_effects",
+        "option": "dolor de estómago o diarrea)",
+        "n": 143,
+        "pct_of_valid": 51.44,
+        "valid_n": 278
+      },
+      {
+        "variable": "adverse_effects",
+        "option": "nausea",
+        "n": 143,
+        "pct_of_valid": 51.44,
+        "valid_n": 278
+      },
+      {
+        "variable": "adverse_effects",
+        "option": "Palpitaciones/taquicardia",
+        "n": 132,
+        "pct_of_valid": 47.48,
+        "valid_n": 278
+      },
+      {
+        "variable": "adverse_effects",
+        "option": "Temblores",
+        "n": 80,
+        "pct_of_valid": 28.78,
+        "valid_n": 278
+      },
+      {
+        "variable": "adverse_effects",
+        "option": "Dolores de cabeza",
+        "n": 64,
+        "pct_of_valid": 23.02,
+        "valid_n": 278
+      },
+      {
+        "variable": "adverse_effects",
+        "option": "Incontinencia/urgencia de orinar",
+        "n": 60,
+        "pct_of_valid": 21.58,
+        "valid_n": 278
+      },
+      {
+        "variable": "adverse_effects",
+        "option": "Otro",
+        "n": 37,
+        "pct_of_valid": 13.31,
+        "valid_n": 278
+      }
+    ],
+    "adverse_by_energy_drink_use": [
+      {
+        "group": "energy_drink_users",
+        "n": 195,
+        "with_adverse_effects_n": 128,
+        "pct": 65.64
+      },
+      {
+        "group": "non_energy_drink_users",
+        "n": 227,
+        "with_adverse_effects_n": 150,
+        "pct": 66.08
+      }
+    ],
+    "by_knowledge_tertile": [
+      {
+        "stratifier": "knowledge_tertile",
+        "level": "High",
+        "n": 141,
+        "mean_daily_caffeine_mg": 235.78,
+        "mean_high_day_caffeine_mg": 406.16,
+        "mean_additional_caffeine_mg": 170.38,
+        "energy_drink_prevalence_pct": 39.01,
+        "mean_energy_drink_mg": 49.67,
+        "mean_quiz_score": 11.24
+      },
+      {
+        "stratifier": "knowledge_tertile",
+        "level": "Low",
+        "n": 141,
+        "mean_daily_caffeine_mg": 214.37,
+        "mean_high_day_caffeine_mg": 340.18,
+        "mean_additional_caffeine_mg": 125.81,
+        "energy_drink_prevalence_pct": 51.77,
+        "mean_energy_drink_mg": 58.61,
+        "mean_quiz_score": 4.96
+      },
+      {
+        "stratifier": "knowledge_tertile",
+        "level": "Medium",
+        "n": 140,
+        "mean_daily_caffeine_mg": 313.18,
+        "mean_high_day_caffeine_mg": 507.6,
+        "mean_additional_caffeine_mg": 194.42,
+        "energy_drink_prevalence_pct": 47.86,
+        "mean_energy_drink_mg": 90.67,
+        "mean_quiz_score": 8.8
+      }
+    ],
+    "by_self_informedness": [
+      {
+        "stratifier": "self_informedness",
+        "level": "Extremadamente informado/a",
+        "n": 10,
+        "mean_daily_caffeine_mg": 219.19,
+        "mean_high_day_caffeine_mg": 373.79,
+        "mean_additional_caffeine_mg": 154.6,
+        "energy_drink_prevalence_pct": 30.0,
+        "mean_energy_drink_mg": 15.04,
+        "mean_quiz_score": 11.1
+      },
+      {
+        "stratifier": "self_informedness",
+        "level": "Moderadamente informado/a",
+        "n": 225,
+        "mean_daily_caffeine_mg": 248.79,
+        "mean_high_day_caffeine_mg": 407.4,
+        "mean_additional_caffeine_mg": 158.61,
+        "energy_drink_prevalence_pct": 42.67,
+        "mean_energy_drink_mg": 54.93,
+        "mean_quiz_score": 8.68
+      },
+      {
+        "stratifier": "self_informedness",
+        "level": "Muy informado/a",
+        "n": 55,
+        "mean_daily_caffeine_mg": 287.33,
+        "mean_high_day_caffeine_mg": 480.51,
+        "mean_additional_caffeine_mg": 193.18,
+        "energy_drink_prevalence_pct": 56.36,
+        "mean_energy_drink_mg": 87.55,
+        "mean_quiz_score": 9.38
+      },
+      {
+        "stratifier": "self_informedness",
+        "level": "Nada informado/a",
+        "n": 18,
+        "mean_daily_caffeine_mg": 234.17,
+        "mean_high_day_caffeine_mg": 337.22,
+        "mean_additional_caffeine_mg": 103.06,
+        "energy_drink_prevalence_pct": 50.0,
+        "mean_energy_drink_mg": 100.61,
+        "mean_quiz_score": 4.89
+      },
+      {
+        "stratifier": "self_informedness",
+        "level": "Poco informado/a",
+        "n": 113,
+        "mean_daily_caffeine_mg": 253.09,
+        "mean_high_day_caffeine_mg": 423.6,
+        "mean_additional_caffeine_mg": 170.51,
+        "energy_drink_prevalence_pct": 49.56,
+        "mean_energy_drink_mg": 78.11,
+        "mean_quiz_score": 7.42
+      }
+    ],
+    "by_gender": [
+      {
+        "stratifier": "gender",
+        "level": "Hombre",
+        "n": 155,
+        "mean_daily_caffeine_mg": 258.97,
+        "mean_high_day_caffeine_mg": 420.79,
+        "mean_additional_caffeine_mg": 161.82,
+        "energy_drink_prevalence_pct": 50.32,
+        "mean_energy_drink_mg": 67.67,
+        "mean_quiz_score": 8.52
+      },
+      {
+        "stratifier": "gender",
+        "level": "Mujer",
+        "n": 255,
+        "mean_daily_caffeine_mg": 248.79,
+        "mean_high_day_caffeine_mg": 411.69,
+        "mean_additional_caffeine_mg": 162.89,
+        "energy_drink_prevalence_pct": 41.96,
+        "mean_energy_drink_mg": 62.18,
+        "mean_quiz_score": 8.31
+      },
+      {
+        "stratifier": "gender",
+        "level": "Otro",
+        "n": 11,
+        "mean_daily_caffeine_mg": 339.45,
+        "mean_high_day_caffeine_mg": 554.18,
+        "mean_additional_caffeine_mg": 214.73,
+        "energy_drink_prevalence_pct": 90.91,
+        "mean_energy_drink_mg": 147.09,
+        "mean_quiz_score": 6.55
+      }
+    ],
+    "by_year_of_study": [
+      {
+        "stratifier": "year_of_study",
+        "level": "1",
+        "n": 131,
+        "mean_daily_caffeine_mg": 230.29,
+        "mean_high_day_caffeine_mg": 346.19,
+        "mean_additional_caffeine_mg": 115.9,
+        "energy_drink_prevalence_pct": 49.62,
+        "mean_energy_drink_mg": 67.6,
+        "mean_quiz_score": 7.42
+      },
+      {
+        "stratifier": "year_of_study",
+        "level": "2",
+        "n": 66,
+        "mean_daily_caffeine_mg": 277.41,
+        "mean_high_day_caffeine_mg": 466.06,
+        "mean_additional_caffeine_mg": 188.65,
+        "energy_drink_prevalence_pct": 46.97,
+        "mean_energy_drink_mg": 80.39,
+        "mean_quiz_score": 8.8
+      },
+      {
+        "stratifier": "year_of_study",
+        "level": "3",
+        "n": 87,
+        "mean_daily_caffeine_mg": 265.41,
+        "mean_high_day_caffeine_mg": 425.45,
+        "mean_additional_caffeine_mg": 160.03,
+        "energy_drink_prevalence_pct": 44.83,
+        "mean_energy_drink_mg": 74.29,
+        "mean_quiz_score": 8.92
+      },
+      {
+        "stratifier": "year_of_study",
+        "level": "4",
+        "n": 78,
+        "mean_daily_caffeine_mg": 256.49,
+        "mean_high_day_caffeine_mg": 444.16,
+        "mean_additional_caffeine_mg": 187.67,
+        "energy_drink_prevalence_pct": 43.59,
+        "mean_energy_drink_mg": 54.34,
+        "mean_quiz_score": 8.35
+      },
+      {
+        "stratifier": "year_of_study",
+        "level": "5",
+        "n": 30,
+        "mean_daily_caffeine_mg": 291.82,
+        "mean_high_day_caffeine_mg": 534.59,
+        "mean_additional_caffeine_mg": 242.77,
+        "energy_drink_prevalence_pct": 50.0,
+        "mean_energy_drink_mg": 83.07,
+        "mean_quiz_score": 9.6
+      },
+      {
+        "stratifier": "year_of_study",
+        "level": "6",
+        "n": 29,
+        "mean_daily_caffeine_mg": 231.98,
+        "mean_high_day_caffeine_mg": 417.29,
+        "mean_additional_caffeine_mg": 185.31,
+        "energy_drink_prevalence_pct": 34.48,
+        "mean_energy_drink_mg": 20.93,
+        "mean_quiz_score": 8.31
+      },
+      {
+        "stratifier": "year_of_study",
+        "level": "7+",
+        "n": 1,
+        "mean_daily_caffeine_mg": 260.0,
+        "mean_high_day_caffeine_mg": 390.0,
+        "mean_additional_caffeine_mg": 130.0,
+        "energy_drink_prevalence_pct": 100.0,
+        "mean_energy_drink_mg": 0.0,
+        "mean_quiz_score": 8.0
+      }
+    ],
+    "by_caffeine_budget": [
+      {
+        "stratifier": "caffeine_budget",
+        "level": "No sé",
+        "n": 11,
+        "mean_daily_caffeine_mg": 148.55,
+        "mean_high_day_caffeine_mg": 214.55,
+        "mean_additional_caffeine_mg": 66.0,
+        "energy_drink_prevalence_pct": 36.36,
+        "mean_energy_drink_mg": 24.91,
+        "mean_quiz_score": 6.91
+      },
+      {
+        "stratifier": "caffeine_budget",
+        "level": "No tengo un presupuesto en general",
+        "n": 136,
+        "mean_daily_caffeine_mg": 179.32,
+        "mean_high_day_caffeine_mg": 290.87,
+        "mean_additional_caffeine_mg": 111.54,
+        "energy_drink_prevalence_pct": 30.88,
+        "mean_energy_drink_mg": 32.11,
+        "mean_quiz_score": 8.65
+      },
+      {
+        "stratifier": "caffeine_budget",
+        "level": "No, no hay suficiente dinero en el presupuesto para esos",
+        "n": 36,
+        "mean_daily_caffeine_mg": 164.49,
+        "mean_high_day_caffeine_mg": 268.4,
+        "mean_additional_caffeine_mg": 103.92,
+        "energy_drink_prevalence_pct": 25.0,
+        "mean_energy_drink_mg": 18.4,
+        "mean_quiz_score": 7.86
+      },
+      {
+        "stratifier": "caffeine_budget",
+        "level": "Sí, suficiente para su consumo diario/frecuente",
+        "n": 116,
+        "mean_daily_caffeine_mg": 376.09,
+        "mean_high_day_caffeine_mg": 611.84,
+        "mean_additional_caffeine_mg": 235.75,
+        "energy_drink_prevalence_pct": 62.07,
+        "mean_energy_drink_mg": 114.7,
+        "mean_quiz_score": 8.26
+      },
+      {
+        "stratifier": "caffeine_budget",
+        "level": "Sí, suficiente para tenerlo como lujo de vez en cuando",
+        "n": 123,
+        "mean_daily_caffeine_mg": 258.1,
+        "mean_high_day_caffeine_mg": 436.95,
+        "mean_additional_caffeine_mg": 178.85,
+        "energy_drink_prevalence_pct": 55.28,
+        "mean_energy_drink_mg": 76.05,
+        "mean_quiz_score": 8.32
+      }
+    ],
+    "beverage_counts_among_consumers": [
+      {
+        "group": "energy_drinks",
+        "column": "QID41_1",
+        "mg_per_unit": 80,
+        "mean_units": 0.37,
+        "sd_units": 0.58,
+        "median_units": 0.0,
+        "pct_gt_zero": 35.38,
+        "consumer_n": 195
+      },
+      {
+        "group": "energy_drinks",
+        "column": "QID41_2",
+        "mg_per_unit": 114,
+        "mean_units": 0.08,
+        "sd_units": 0.29,
+        "median_units": 0.0,
+        "pct_gt_zero": 7.69,
+        "consumer_n": 195
+      },
+      {
+        "group": "energy_drinks",
+        "column": "QID41_3",
+        "mg_per_unit": 151,
+        "mean_units": 0.04,
+        "sd_units": 0.22,
+        "median_units": 0.0,
+        "pct_gt_zero": 3.59,
+        "consumer_n": 195
+      },
+      {
+        "group": "energy_drinks",
+        "column": "QID41_4",
+        "mg_per_unit": 140,
+        "mean_units": 0.1,
+        "sd_units": 0.3,
+        "median_units": 0.0,
+        "pct_gt_zero": 10.77,
+        "consumer_n": 195
+      },
+      {
+        "group": "energy_drinks",
+        "column": "QID41_5",
+        "mg_per_unit": 130,
+        "mean_units": 0.08,
+        "sd_units": 0.33,
+        "median_units": 0.0,
+        "pct_gt_zero": 8.21,
+        "consumer_n": 195
+      },
+      {
+        "group": "energy_drinks",
+        "column": "QID41_6",
+        "mg_per_unit": 120,
+        "mean_units": 0.23,
+        "sd_units": 0.53,
+        "median_units": 0.0,
+        "pct_gt_zero": 20.51,
+        "consumer_n": 195
+      },
+      {
+        "group": "energy_drinks",
+        "column": "QID41_7",
+        "mg_per_unit": 148,
+        "mean_units": 0.19,
+        "sd_units": 0.41,
+        "median_units": 0.0,
+        "pct_gt_zero": 19.49,
+        "consumer_n": 195
+      },
+      {
+        "group": "energy_drinks",
+        "column": "QID41_8",
+        "mg_per_unit": 189,
+        "mean_units": 0.06,
+        "sd_units": 0.24,
+        "median_units": 0.0,
+        "pct_gt_zero": 6.15,
+        "consumer_n": 195
+      },
+      {
+        "group": "energy_drinks",
+        "column": "QID41_9",
+        "mg_per_unit": 195,
+        "mean_units": 0.01,
+        "sd_units": 0.1,
+        "median_units": 0.0,
+        "pct_gt_zero": 1.03,
+        "consumer_n": 195
+      },
+      {
+        "group": "energy_drinks",
+        "column": "QID41_10",
+        "mg_per_unit": 172,
+        "mean_units": 0.03,
+        "sd_units": 0.16,
+        "median_units": 0.0,
+        "pct_gt_zero": 3.08,
+        "consumer_n": 195
+      },
+      {
+        "group": "coffee",
+        "column": "QID44_1",
+        "mg_per_unit": 65,
+        "mean_units": 1.17,
+        "sd_units": 1.51,
+        "median_units": 1.0,
+        "pct_gt_zero": 57.37,
+        "consumer_n": 319
+      },
+      {
+        "group": "coffee",
+        "column": "QID44_2",
+        "mg_per_unit": 100,
+        "mean_units": 0.34,
+        "sd_units": 0.68,
+        "median_units": 0.0,
+        "pct_gt_zero": 26.33,
+        "consumer_n": 319
+      },
+      {
+        "group": "coffee",
+        "column": "QID44_3",
+        "mg_per_unit": 63,
+        "mean_units": 0.24,
+        "sd_units": 0.59,
+        "median_units": 0.0,
+        "pct_gt_zero": 17.24,
+        "consumer_n": 319
+      },
+      {
+        "group": "coffee",
+        "column": "QID44_4",
+        "mg_per_unit": 0,
+        "mean_units": 0.14,
+        "sd_units": 0.6,
+        "median_units": 0.0,
+        "pct_gt_zero": 10.66,
+        "consumer_n": 319
+      },
+      {
+        "group": "tea",
+        "column": "QID46_1",
+        "mg_per_unit": 48,
+        "mean_units": 1.03,
+        "sd_units": 1.04,
+        "median_units": 1.0,
+        "pct_gt_zero": 65.31,
+        "consumer_n": 294
+      },
+      {
+        "group": "tea",
+        "column": "QID46_2",
+        "mg_per_unit": 30,
+        "mean_units": 0.26,
+        "sd_units": 0.58,
+        "median_units": 0.0,
+        "pct_gt_zero": 20.75,
+        "consumer_n": 294
+      },
+      {
+        "group": "tea",
+        "column": "QID46_3",
+        "mg_per_unit": 50,
+        "mean_units": 0.42,
+        "sd_units": 1.83,
+        "median_units": 0.0,
+        "pct_gt_zero": 12.93,
+        "consumer_n": 294
+      },
+      {
+        "group": "tea",
+        "column": "QID46_4",
+        "mg_per_unit": 0,
+        "mean_units": 0.58,
+        "sd_units": 0.86,
+        "median_units": 0.0,
+        "pct_gt_zero": 41.84,
+        "consumer_n": 294
+      },
+      {
+        "group": "soda",
+        "column": "QID49_1",
+        "mg_per_unit": 35,
+        "mean_units": 0.27,
+        "sd_units": 0.7,
+        "median_units": 0.0,
+        "pct_gt_zero": 18.87,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_2",
+        "mg_per_unit": 21,
+        "mean_units": 0.06,
+        "sd_units": 0.27,
+        "median_units": 0.0,
+        "pct_gt_zero": 5.66,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_3",
+        "mg_per_unit": 56,
+        "mean_units": 0.09,
+        "sd_units": 0.34,
+        "median_units": 0.0,
+        "pct_gt_zero": 7.17,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_4",
+        "mg_per_unit": 20,
+        "mean_units": 0.26,
+        "sd_units": 0.91,
+        "median_units": 0.0,
+        "pct_gt_zero": 13.96,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_5",
+        "mg_per_unit": 35,
+        "mean_units": 0.41,
+        "sd_units": 0.91,
+        "median_units": 0.0,
+        "pct_gt_zero": 30.94,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_6",
+        "mg_per_unit": 21,
+        "mean_units": 0.16,
+        "sd_units": 0.41,
+        "median_units": 0.0,
+        "pct_gt_zero": 13.96,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_7",
+        "mg_per_unit": 56,
+        "mean_units": 0.11,
+        "sd_units": 0.34,
+        "median_units": 0.0,
+        "pct_gt_zero": 9.43,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_8",
+        "mg_per_unit": 20,
+        "mean_units": 0.37,
+        "sd_units": 1.12,
+        "median_units": 0.0,
+        "pct_gt_zero": 19.25,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_9",
+        "mg_per_unit": 43,
+        "mean_units": 0.06,
+        "sd_units": 0.29,
+        "median_units": 0.0,
+        "pct_gt_zero": 5.28,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_10",
+        "mg_per_unit": 27,
+        "mean_units": 0.03,
+        "sd_units": 0.38,
+        "median_units": 0.0,
+        "pct_gt_zero": 1.89,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_11",
+        "mg_per_unit": 73,
+        "mean_units": 0.01,
+        "sd_units": 0.14,
+        "median_units": 0.0,
+        "pct_gt_zero": 0.75,
+        "consumer_n": 265
+      },
+      {
+        "group": "soda",
+        "column": "QID49_12",
+        "mg_per_unit": 25,
+        "mean_units": 0.0,
+        "sd_units": 0.06,
+        "median_units": 0.0,
+        "pct_gt_zero": 0.75,
+        "consumer_n": 265
+      },
+      {
+        "group": "protein_bars",
+        "column": "QID51_1",
+        "mg_per_unit": 65,
+        "mean_units": 0.63,
+        "sd_units": 0.58,
+        "median_units": 1.0,
+        "pct_gt_zero": 61.9,
+        "consumer_n": 21
+      }
+    ],
+    "counterfactual_would_consume_more": [
+      {
+        "category": "more_energy_drinks",
+        "column": "QID1220291104",
+        "valid_n": 387,
+        "would_increase_n": 145,
+        "would_increase_pct": 37.47
+      },
+      {
+        "category": "more_coffee",
+        "column": "QID1220291107",
+        "valid_n": 378,
+        "would_increase_n": 161,
+        "would_increase_pct": 42.59
+      },
+      {
+        "category": "more_tea",
+        "column": "QID1220291109",
+        "valid_n": 371,
+        "would_increase_n": 122,
+        "would_increase_pct": 32.88
+      },
+      {
+        "category": "more_soda",
+        "column": "QID1220291111",
+        "valid_n": 373,
+        "would_increase_n": 113,
+        "would_increase_pct": 30.29
+      },
+      {
+        "category": "more_protein_bars",
+        "column": "QID1220291114",
+        "valid_n": 371,
+        "would_increase_n": 16,
+        "would_increase_pct": 4.31
+      },
+      {
+        "category": "more_pills",
+        "column": "QID1220291116",
+        "valid_n": 369,
+        "would_increase_n": 4,
+        "would_increase_pct": 1.08
+      }
+    ],
+    "soda_variant_preference": [
+      {
+        "variable": "soda_variant",
+        "value": "Cero/sin azucár",
+        "n": 150,
+        "pct": 57.03,
+        "valid_n": 263
+      },
+      {
+        "variable": "soda_variant",
+        "value": "Cero/sin azucár,Light",
+        "n": 12,
+        "pct": 4.56,
+        "valid_n": 263
+      },
+      {
+        "variable": "soda_variant",
+        "value": "Light",
+        "n": 14,
+        "pct": 5.32,
+        "valid_n": 263
+      },
+      {
+        "variable": "soda_variant",
+        "value": "Normal",
+        "n": 58,
+        "pct": 22.05,
+        "valid_n": 263
+      },
+      {
+        "variable": "soda_variant",
+        "value": "Normal,Cero/sin azucár",
+        "n": 21,
+        "pct": 7.98,
+        "valid_n": 263
+      },
+      {
+        "variable": "soda_variant",
+        "value": "Normal,Cero/sin azucár,Light",
+        "n": 7,
+        "pct": 2.66,
+        "valid_n": 263
+      },
+      {
+        "variable": "soda_variant",
+        "value": "Normal,Light",
+        "n": 1,
+        "pct": 0.38,
+        "valid_n": 263
+      }
+    ]
+  }
+}

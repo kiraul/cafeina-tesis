@@ -1,0 +1,4 @@
+variable,value,n,pct,valid_n
+health_conditions,Embarazo/lactancia,2,0.57,349
+health_conditions,Ninguna,336,96.28,349
+health_conditions,Problemas cardíacos,11,3.15,349

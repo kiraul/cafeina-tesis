@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+additional_energy_drink_mg,422,61.48,144.44,0.0,0.0,80.0,80.0,0.0,1439.0

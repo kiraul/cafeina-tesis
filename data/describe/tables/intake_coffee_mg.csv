@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+coffee_mg,422,94.28,110.39,65.0,0.0,130.0,130.0,0.0,700.0

@@ -1,0 +1,165 @@
+# Authoritative caffeine amounts (mg per unit) for the Cafeína Tesis survey.
+# Source: thesis "Clave para cantidades de cafeína".
+
+notes:
+  QID41_7: "148 mg average of Score Original (155) and flavored variants (142)"
+  QID46_3: "50 mg per mate round — author notes very estimated"
+  QID46_4: "0 mg — herbal/other tea excluded from automated total"
+  QID44_4: "0 mg — decaf"
+
+# ImportId → mg per counted unit (normal-day consumption columns only).
+units:
+  # Energy drinks (gate QID39)
+  QID41_1: 80
+  QID41_2: 114
+  QID41_3: 151
+  QID41_4: 140
+  QID41_5: 130
+  QID41_6: 120
+  QID41_7: 148
+  QID41_8: 189
+  QID41_9: 195
+  QID41_10: 172
+
+  # Coffee (gate QID43)
+  QID44_1: 65
+  QID44_2: 100
+  QID44_3: 63
+  QID44_4: 0
+
+  # Tea (gate QID45)
+  QID46_1: 48
+  QID46_2: 30
+  QID46_3: 50
+  QID46_4: 0
+
+  # Caffeinated soda (gate QID47)
+  QID49_1: 35
+  QID49_2: 21
+  QID49_3: 56
+  QID49_4: 20
+  QID49_5: 35
+  QID49_6: 21
+  QID49_7: 56
+  QID49_8: 20
+  QID49_9: 43
+  QID49_10: 27
+  QID49_11: 73
+  QID49_12: 25
+
+  # Protein bars (gate QID50)
+  QID51_1: 65
+
+# Gate column for each consumption group (used for blank-as-zero logic).
+gates:
+  energy_drinks:
+    gate: QID39
+    columns:
+      - QID41_1
+      - QID41_2
+      - QID41_3
+      - QID41_4
+      - QID41_5
+      - QID41_6
+      - QID41_7
+      - QID41_8
+      - QID41_9
+      - QID41_10
+  coffee:
+    gate: QID43
+    columns:
+      - QID44_1
+      - QID44_2
+      - QID44_3
+      - QID44_4
+  tea:
+    gate: QID45
+    columns:
+      - QID46_1
+      - QID46_2
+      - QID46_3
+      - QID46_4
+  soda:
+    gate: QID47
+    columns:
+      - QID49_1
+      - QID49_2
+      - QID49_3
+      - QID49_4
+      - QID49_5
+      - QID49_6
+      - QID49_7
+      - QID49_8
+      - QID49_9
+      - QID49_10
+      - QID49_11
+      - QID49_12
+  protein_bars:
+    gate: QID50
+    columns:
+      - QID51_1
+
+# Free-text columns parsed for mg when gate is Sí.
+manual_sources:
+  pills:
+    gate: QID52
+    text_column: QID53_TEXT
+  other:
+    gate: QID54
+    text_column: QID54_1_TEXT
+
+# Additional drinks on high-caffeine days (delta only; summed onto daily average).
+# Each additional column maps to the mg-per-unit key of its normal-day counterpart.
+additional:
+  energy_drinks:
+    gate: QID1220291104
+    columns:
+      QID1220291106_1: QID41_1
+      QID1220291106_2: QID41_2
+      QID1220291106_3: QID41_3
+      QID1220291106_4: QID41_4
+      QID1220291106_5: QID41_5
+      QID1220291106_6: QID41_6
+      QID1220291106_7: QID41_7
+      QID1220291106_8: QID41_8
+      QID1220291106_9: QID41_9
+      QID1220291106_10: QID41_10
+  coffee:
+    gate: QID1220291107
+    columns:
+      QID1220291108_1: QID44_1
+      QID1220291108_2: QID44_2
+      QID1220291108_3: QID44_3
+      QID1220291108_4: QID44_4
+  tea:
+    gate: QID1220291109
+    columns:
+      QID1220291110_1: QID46_1
+      QID1220291110_2: QID46_2
+      QID1220291110_3: QID46_3
+      QID1220291110_4: QID46_4
+  soda:
+    gate: QID1220291111
+    columns:
+      QID1220291113_1: QID49_1
+      QID1220291113_2: QID49_2
+      QID1220291113_3: QID49_3
+      QID1220291113_4: QID49_4
+      QID1220291113_5: QID49_5
+      QID1220291113_6: QID49_6
+      QID1220291113_7: QID49_7
+      QID1220291113_8: QID49_8
+      QID1220291113_9: QID49_9
+      QID1220291113_10: QID49_10
+      QID1220291113_11: QID49_11
+      QID1220291113_12: QID49_12
+  protein_bars:
+    gate: QID1220291114
+    columns:
+      QID1220291115_1: QID51_1
+  pills:
+    gate: QID1220291116
+    text_column: QID1220291117_TEXT
+  other:
+    gate: QID1220291118
+    text_column: QID1220291118_1_TEXT

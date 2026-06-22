@@ -1,0 +1,25 @@
+{
+  "input_path": "data/clean/responses.csv",
+  "output_path": "data/intake/responses_with_intake.csv",
+  "excluded_path": "data/intake/excluded.csv",
+  "caffeine_key_path": "config/caffeine_key.yaml",
+  "generated_at": "2026-06-22T05:44:39.173596+00:00",
+  "n_input_responses": 430,
+  "n_responses": 422,
+  "n_excluded": 8,
+  "exclusion_counts": {
+    "implausible_daily_caffeine_mg": 8,
+    "implausible_unit_count": 1
+  },
+  "mean_daily_caffeine_mg": 254.3,
+  "median_daily_caffeine_mg": 192.0,
+  "mean_additional_caffeine_mg": 163.46,
+  "median_additional_caffeine_mg": 65.0,
+  "mean_high_day_caffeine_mg": 417.77,
+  "median_high_day_caffeine_mg": 308.0,
+  "pct_exceeds_400mg": 19.43,
+  "pct_exceeds_200mg": 46.92,
+  "pct_high_day_exceeds_400mg": 39.34,
+  "pct_high_day_exceeds_200mg": 60.43,
+  "pct_any_consumer": 96.92
+}

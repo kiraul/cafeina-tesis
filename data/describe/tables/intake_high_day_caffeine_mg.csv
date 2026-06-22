@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+high_day_caffeine_mg,422,417.77,438.67,308.0,115.25,561.5,446.25,0.0,3303.0

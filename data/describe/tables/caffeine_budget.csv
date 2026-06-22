@@ -1,0 +1,6 @@
+variable,value,n,pct,valid_n
+caffeine_budget,No sé,11,2.61,422
+caffeine_budget,No tengo un presupuesto en general,136,32.23,422
+caffeine_budget,"No, no hay suficiente dinero en el presupuesto para esos",36,8.53,422
+caffeine_budget,"Sí, suficiente para su consumo diario/frecuente",116,27.49,422
+caffeine_budget,"Sí, suficiente para tenerlo como lujo de vez en cuando",123,29.15,422

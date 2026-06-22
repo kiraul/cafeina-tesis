@@ -1,0 +1,3 @@
+variable,value,n,pct,valid_n
+bedtime_within_6h,No,181,50.84,356
+bedtime_within_6h,Sí,175,49.16,356

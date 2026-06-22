@@ -1,0 +1,14 @@
+variable,option,n,pct_of_valid,valid_n
+situations_coffee_tea,En la mañana,239,67.9,352
+situations_coffee_tea,Durante once,203,57.67,352
+situations_coffee_tea,En campus para estudiar/trabajar,150,42.61,352
+situations_coffee_tea,Afuera de campus para estudiar/trabajar,122,34.66,352
+situations_coffee_tea,Para un trasnoche,102,28.98,352
+situations_coffee_tea,En campus socialmente,101,28.69,352
+situations_coffee_tea,Con otras comidas,81,23.01,352
+situations_coffee_tea,Socialmente afuera de campus,72,20.45,352
+situations_coffee_tea,Nunca tomo café o té,33,9.38,352
+situations_coffee_tea,Cuando sale a carretear-- Sola (sin mezclar con alcohol),18,5.11,352
+situations_coffee_tea,Para deportes/el gimnasio,16,4.55,352
+situations_coffee_tea,Cuando sale a carretear-- Mezclado con alcohol,13,3.69,352
+situations_coffee_tea,Otro,12,3.41,352

@@ -1,0 +1,7 @@
+category,column,valid_n,would_increase_n,would_increase_pct
+more_energy_drinks,QID1220291104,387,145,37.47
+more_coffee,QID1220291107,378,161,42.59
+more_tea,QID1220291109,371,122,32.88
+more_soda,QID1220291111,373,113,30.29
+more_protein_bars,QID1220291114,371,16,4.31
+more_pills,QID1220291116,369,4,1.08

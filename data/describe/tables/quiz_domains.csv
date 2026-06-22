@@ -1,0 +1,5 @@
+domain,items,mean_correct,sd_correct
+caffeine_content,5,1.21,1.11
+comparative_potency,3,0.96,0.8
+safety_risk,8,5.32,1.88
+ingredients_myths,2,0.86,0.56

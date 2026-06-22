@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+additional_caffeine_mg,422,163.46,246.39,65.0,0.0,248.0,248.0,0.0,2064.0

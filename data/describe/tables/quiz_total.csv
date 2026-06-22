@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max,max_score,pct_correct_mean
+quiz_score,422,8.33,3.01,9.0,7.0,10.0,3.0,0.0,16.0,16,52.06

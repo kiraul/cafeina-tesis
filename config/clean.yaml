@@ -1,0 +1,63 @@
+# Data cleaning configuration for the Cafeína Tesis Qualtrics export.
+# Edit this file to change inputs, filters, and output paths.
+
+input:
+  path: data.csv
+  encoding: utf-8-sig
+
+output:
+  dir: data/clean
+  responses_file: responses.csv
+  excluded_file: excluded.csv
+  codebook_file: codebook.csv
+  report_file: cleaning_report.json
+
+filters:
+  # Drop click-through / empty responses using answered survey sections
+  # (allows partial completion, e.g. knowledge answered but consumption skipped).
+  require_usable_response: true
+  response_quality:
+    min_duration_seconds: 240
+    min_demographics_answers: 5
+    min_knowledge_answers: 10
+    min_consumption_gate_answers: 2
+    min_context_answers: 3
+
+  # Legacy Qualtrics metadata filters (only used when require_usable_response is false)
+  require_finished: false
+  finished_column: finished
+  finished_value: "True"
+  require_full_progress: false
+  progress_column: progress
+  progress_value: 100
+
+  # Target population (proposal: chilean PUC undergraduates, ages 18–25)
+  require_chilean: true
+  chilean_column: QID1
+  chilean_value: "Sí"
+
+  require_undergrad_puc: true
+  undergrad_column: QID2
+  undergrad_value: "Sí"
+
+  apply_age_range: false
+  age_column: QID3_TEXT
+  age_min: 18
+  age_max: 25
+
+  # Qualtrics fraud / quality flags
+  exclude_duplicate_respondent: true
+  duplicate_column: Q_DuplicateRespondent
+  exclude_ballot_stuffing: true
+  ballot_column: Q_BallotBoxStuffing
+
+columns:
+  # Drop identifying or unused metadata from the analytic dataset
+  drop:
+    - ipAddress
+    - recipientLastName
+    - recipientFirstName
+    - recipientEmail
+    - externalDataReference
+    - locationLatitude
+    - locationLongitude

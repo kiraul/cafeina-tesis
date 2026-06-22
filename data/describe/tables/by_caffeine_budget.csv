@@ -1,0 +1,6 @@
+stratifier,level,n,mean_daily_caffeine_mg,mean_high_day_caffeine_mg,mean_additional_caffeine_mg,energy_drink_prevalence_pct,mean_energy_drink_mg,mean_quiz_score
+caffeine_budget,No sé,11,148.55,214.55,66.0,36.36,24.91,6.91
+caffeine_budget,No tengo un presupuesto en general,136,179.32,290.87,111.54,30.88,32.11,8.65
+caffeine_budget,"No, no hay suficiente dinero en el presupuesto para esos",36,164.49,268.4,103.92,25.0,18.4,7.86
+caffeine_budget,"Sí, suficiente para su consumo diario/frecuente",116,376.09,611.84,235.75,62.07,114.7,8.26
+caffeine_budget,"Sí, suficiente para tenerlo como lujo de vez en cuando",123,258.1,436.95,178.85,55.28,76.05,8.32

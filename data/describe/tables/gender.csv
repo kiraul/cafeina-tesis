@@ -1,0 +1,4 @@
+variable,value,n,pct,valid_n
+gender,Hombre,155,36.82,421
+gender,Mujer,255,60.57,421
+gender,Otro,11,2.61,421

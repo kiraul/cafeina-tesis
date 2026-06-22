@@ -1,0 +1,19 @@
+item,correct_answer,valid_n,correct_n,correct_pct,no_se_pct
+QID15,50 - 90 mg,415,130,31.33,38.31
+QID17,80 mg,422,49,11.61,26.07
+QID18,48 mg,421,106,25.18,26.6
+QID22,35 mg,421,139,33.02,27.55
+QID23,155 mg,421,85,20.19,33.02
+QID24,Un café grande (475 ml),420,80,19.05,12.86
+QID84,Una lata de Score,421,194,46.08,14.49
+QID26,Una taza de té negro (250 ml),422,130,30.81,16.82
+QID27,Falso,422,226,53.55,34.6
+QID28,Verdadero,421,298,70.78,20.67
+QID29,400 mg,420,51,12.14,37.62
+QID30,Creatinina,421,49,11.64,30.88
+QID31,Un hombre con problemas cardiovasculares,419,342,81.62,10.26
+QID32,Reducir la duración del sueño,421,319,75.77,9.03
+QID33,Verdadero,419,351,83.77,12.65
+QID34,Atrofia muscular,420,296,70.48,15.24
+QID35,Verdadero,421,360,85.51,11.88
+QID87,Falso,419,312,74.46,17.18

@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+tea_mg,422,54.49,97.98,30.0,0.0,78.0,78.0,0.0,1204.0

@@ -1,0 +1,6 @@
+variable,option,n,pct_of_valid,valid_n
+labels_recalled,Alto en azúcares (si no es una sin azúcar),230,90.55,254
+labels_recalled,No recomendable en embarazo ni lactancia,187,73.62,254
+labels_recalled,No recomendable para menores de 15 años,169,66.54,254
+labels_recalled,No recomendable para diabéticos,91,35.83,254
+labels_recalled,No sé,14,5.51,254

@@ -1,0 +1,4 @@
+stratifier,level,n,mean_daily_caffeine_mg,mean_high_day_caffeine_mg,mean_additional_caffeine_mg,energy_drink_prevalence_pct,mean_energy_drink_mg,mean_quiz_score
+gender,Hombre,155,258.97,420.79,161.82,50.32,67.67,8.52
+gender,Mujer,255,248.79,411.69,162.89,41.96,62.18,8.31
+gender,Otro,11,339.45,554.18,214.73,90.91,147.09,6.55

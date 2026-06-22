@@ -1,0 +1,8 @@
+source,column,valid_n,yes_n,yes_pct
+energy_drinks,QID39,416,195,46.88
+coffee,QID43,412,319,77.43
+tea,QID45,400,294,73.5
+soda,QID47,396,265,66.92
+protein_bars,QID50,391,21,5.37
+pills,QID52,389,6,1.54
+other,QID54,386,12,3.11

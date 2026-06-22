@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+duration_seconds,422,2216.2,15410.08,681.5,514.5,947.5,433.0,249.0,260145.0

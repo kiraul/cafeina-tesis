@@ -1,0 +1,9 @@
+measure,threshold_mg,scope,n,exceeded_n,pct
+daily_average,400,full_sample,422,82,19.43
+daily_average,400,consumers_only,409,82,20.05
+daily_average,200,full_sample,422,198,46.92
+daily_average,200,consumers_only,409,198,48.41
+high_day_total,400,full_sample,422,166,39.34
+high_day_total,400,consumers_only,409,166,40.59
+high_day_total,200,full_sample,422,255,60.43
+high_day_total,200,consumers_only,409,255,62.35

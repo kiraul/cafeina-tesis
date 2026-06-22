@@ -1,0 +1,5 @@
+variable,value,n,pct,valid_n
+consumption_typology,Coffee/tea only (no energy drinks),201,47.63,422
+consumption_typology,Energy drinks only,12,2.84,422
+consumption_typology,Mixed sources,196,46.45,422
+consumption_typology,No caffeine sources,13,3.08,422

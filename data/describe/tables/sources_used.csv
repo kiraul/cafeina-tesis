@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+caffeine_sources_used,422,2.64,1.12,3.0,2.0,3.0,1.0,0.0,6.0

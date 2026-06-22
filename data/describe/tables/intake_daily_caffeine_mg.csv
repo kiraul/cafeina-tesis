@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+daily_caffeine_mg,422,254.3,254.29,192.0,76.5,350.0,273.5,0.0,1391.0

@@ -1,0 +1,6 @@
+variable,value,n,pct,valid_n
+self_informedness,Extremadamente informado/a,10,2.38,421
+self_informedness,Moderadamente informado/a,225,53.44,421
+self_informedness,Muy informado/a,55,13.06,421
+self_informedness,Nada informado/a,18,4.28,421
+self_informedness,Poco informado/a,113,26.84,421

@@ -1,0 +1,6 @@
+stratifier,level,n,mean_daily_caffeine_mg,mean_high_day_caffeine_mg,mean_additional_caffeine_mg,energy_drink_prevalence_pct,mean_energy_drink_mg,mean_quiz_score
+self_informedness,Extremadamente informado/a,10,219.19,373.79,154.6,30.0,15.04,11.1
+self_informedness,Moderadamente informado/a,225,248.79,407.4,158.61,42.67,54.93,8.68
+self_informedness,Muy informado/a,55,287.33,480.51,193.18,56.36,87.55,9.38
+self_informedness,Nada informado/a,18,234.17,337.22,103.06,50.0,100.61,4.89
+self_informedness,Poco informado/a,113,253.09,423.6,170.51,49.56,78.11,7.42

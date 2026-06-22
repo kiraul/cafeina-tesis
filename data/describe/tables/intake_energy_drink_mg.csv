@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+energy_drink_mg,422,66.26,142.66,0.0,0.0,80.0,80.0,0.0,1043.0

@@ -1,0 +1,6 @@
+variable,value,n,pct,valid_n
+quiz_confidence,Extremadamente seguro/a,4,0.97,411
+quiz_confidence,Moderadamente seguro/a,203,49.39,411
+quiz_confidence,Muy seguro/a,26,6.33,411
+quiz_confidence,Nada seguro/a,27,6.57,411
+quiz_confidence,Poco seguro/a,151,36.74,411

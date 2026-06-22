@@ -1,0 +1,2 @@
+variable,n,mean,sd,median,q1,q3,iqr,min,max
+age_years,421,20.62,2.07,20.0,19.0,22.0,3.0,18.0,32.0

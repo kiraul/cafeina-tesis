@@ -1,0 +1,24 @@
+# Daily caffeine intake estimation configuration.
+
+input:
+  path: data/clean/responses.csv
+  encoding: utf-8-sig
+
+caffeine_key: config/caffeine_key.yaml
+
+output:
+  dir: data/intake
+  responses_file: responses_with_intake.csv
+  excluded_file: excluded.csv
+  report_file: intake_report.json
+
+thresholds:
+  exceeds_400mg: 400
+  exceeds_200mg: 200
+
+# Drop responses with implausible daily caffeine intake (likely survey misunderstanding).
+exclusion:
+  enabled: true
+  daily_column: daily_caffeine_mg
+  max_daily_caffeine_mg: 1400
+  max_units_per_item: 50
