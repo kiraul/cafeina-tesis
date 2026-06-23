@@ -10,7 +10,8 @@ The tools are part of the study *¿Consumo informado? Evaluación de los conocim
 |------|--------------|-------|
 | **clean-data** | Prepares the Qualtrics export for analysis: applies inclusion rules, removes identifying data, and writes clean files. | [clean-data guide →](clean-data.md) |
 | **estimate-intake** | Estimates caffeine intake (mg): daily average from normal-day counts, plus additional delta and high-day total from the high-caffeine-day block. | [estimate-intake guide →](estimate-intake.md) |
-| **describe-data** | Produces descriptive statistics tables for demographics, consumption, knowledge, and health outcomes. | [describe-data guide →](describe-data.md) |
+| **describe-data** | Produces descriptive statistics tables for demographics, consumption, knowledge, and health outcomes. | [describe-data guide →](describe-data.md) · [statistics methods →](describe-statistics.md) |
+| **format-tables** | Renders describe-data CSV tables as publication-ready PNG figures for Word. | [format-tables guide →](format-tables.md) |
 
 ## Typical workflow
 
@@ -19,7 +20,8 @@ The tools are part of the study *¿Consumo informado? Evaluación de los conocim
 3. Run **clean-data** → `data/clean/responses.csv`
 4. Run **estimate-intake** → `data/intake/responses_with_intake.csv`
 5. Run **describe-data** → `data/describe/tables/` and `describe_report.md`
-6. Use `codebook.csv` to interpret column names when writing the methods section.
+6. Run **format-tables** → `data/formatted_tables/*.png` (embed in Word)
+7. Use `codebook.csv` to interpret column names when writing the methods section.
 
 ```
 Qualtrics export (CSV)
@@ -34,7 +36,10 @@ Qualtrics export (CSV)
   describe-data  ──►  tables/*.csv, describe_report.md, summary.json
         │
         ▼
-   (planned: hypothesis tests, visualizations)
+  format-tables  ──►  formatted_tables/*.png (for Word)
+        │
+        ▼
+   (planned: hypothesis tests, charts)
 ```
 
 **Shortcut:** If you run `describe-data` without an intake file, it runs `estimate-intake` for you automatically (which still requires a prior `clean-data` run).
@@ -43,8 +48,8 @@ Qualtrics export (CSV)
 
 These will be documented here when they are added:
 
-- Hypothesis testing (correlation / chi-square)
-- Visualizations
+- Correlation / regression analyses
+- Charts and plots (bar charts, etc.)
 
 ## Who should read what?
 

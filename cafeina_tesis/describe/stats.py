@@ -52,15 +52,38 @@ def numeric_summary(series: pd.Series, label: str) -> dict[str, Any]:
     }
 
 
-def multiselect_endorsements(series: pd.Series, label: str) -> pd.DataFrame:
+def parse_multiselect_response(value: Any, known_options: list[str]) -> list[str]:
+    """Parse a Qualtrics multiselect string using longest-match against known options."""
+    if pd.isna(value) or str(value).strip() == "":
+        return []
+    if not known_options:
+        return [part.strip() for part in str(value).split(",") if part.strip()]
+
+    remaining = str(value).strip()
+    matched: list[str] = []
+    sorted_opts = sorted(known_options, key=len, reverse=True)
+    while remaining:
+        found = next((opt for opt in sorted_opts if remaining.startswith(opt)), None)
+        if not found:
+            break
+        matched.append(found)
+        remaining = remaining[len(found) :].lstrip(",").strip()
+    return matched
+
+
+def multiselect_endorsements(
+    series: pd.Series,
+    label: str,
+    *,
+    known_options: list[str] | None = None,
+) -> pd.DataFrame:
     valid = series[_answered(series)]
     n = len(valid)
     counts: dict[str, int] = {}
+    options = known_options or []
     for value in valid:
-        for part in str(value).split(","):
-            option = part.strip()
-            if option:
-                counts[option] = counts.get(option, 0) + 1
+        for option in parse_multiselect_response(value, options):
+            counts[option] = counts.get(option, 0) + 1
     rows = [
         {
             "variable": label,

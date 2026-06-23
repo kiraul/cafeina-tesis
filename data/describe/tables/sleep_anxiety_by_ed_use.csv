@@ -1,0 +1,9 @@
+health_variable,group,value,n,pct_within_group
+sleep_problems,energy_drink_users,No,69,35.38
+sleep_problems,energy_drink_users,Sí,85,43.59
+sleep_problems,non_energy_drink_users,No,113,49.78
+sleep_problems,non_energy_drink_users,Sí,82,36.12
+anxiety_stress,energy_drink_users,No,73,37.44
+anxiety_stress,energy_drink_users,Sí,81,41.54
+anxiety_stress,non_energy_drink_users,No,99,43.61
+anxiety_stress,non_energy_drink_users,Sí,96,42.29

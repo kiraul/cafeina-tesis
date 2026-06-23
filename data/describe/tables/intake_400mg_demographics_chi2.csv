@@ -1,0 +1,7 @@
+variable,column,valid_n,under_400_n,over_400_n,chi2,df,p_value,expected_min
+gender,QID4,421,339,82,0.5227,2,0.77001,2.1425
+year_of_study,QID6,422,340,82,3.6357,6,0.725842,0.1943
+career,QID5,421,339,82,13.4581,10,0.199173,2.9216
+caffeine_budget,QID9,422,340,82,30.8147,4,3e-06,2.1374
+transport_metro,transport_metro,421,339,82,0.1961,1,0.65791,10.7126
+financial_support_gratuidad,financial_support_gratuidad,420,338,82,9.2747,1,0.002323,28.7

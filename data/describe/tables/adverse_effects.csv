@@ -1,7 +1,5 @@
 variable,option,n,pct_of_valid,valid_n
-adverse_effects,Molestias del estómago o problemas gastrointestinales (como acidez,143,51.44,278
-adverse_effects,dolor de estómago o diarrea),143,51.44,278
-adverse_effects,nausea,143,51.44,278
+adverse_effects,"Molestias del estómago o problemas gastrointestinales (como acidez, nausea, dolor de estómago o diarrea)",143,51.44,278
 adverse_effects,Palpitaciones/taquicardia,132,47.48,278
 adverse_effects,Temblores,80,28.78,278
 adverse_effects,Dolores de cabeza,64,23.02,278

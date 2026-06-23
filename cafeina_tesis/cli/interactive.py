@@ -3,23 +3,20 @@ from __future__ import annotations
 from pathlib import Path
 
 import questionary
-from questionary import Style
 
 from cafeina_tesis.cleaning.pipeline import clean_survey_data
+from cafeina_tesis.cli.prompts import (
+    STYLE,
+    ensure_config_path,
+    pick_csv_file,
+    pick_directory,
+    print_header,
+    status,
+    yes_no,
+)
 from cafeina_tesis.config import get_input_path, get_output_dir, load_config, save_config
 
 DEFAULT_CONFIG = Path("config/clean.yaml")
-
-STYLE = Style(
-    [
-        ("qmark", "fg:#6c9eff bold"),
-        ("question", "bold"),
-        ("answer", "fg:#6c9eff bold"),
-        ("pointer", "fg:#6c9eff bold"),
-        ("highlighted", "fg:#6c9eff bold"),
-        ("selected", "fg:#52c41a"),
-    ]
-)
 
 FILTER_CHOICES = [
     ("require_usable_response", "Drop empty or unusable responses (content-based)"),
@@ -31,40 +28,19 @@ FILTER_CHOICES = [
 ]
 
 
-def _yes_no(value: bool) -> str:
-    return "yes" if value else "no"
-
-
-def _status(path: Path) -> str:
-    return "✓" if path.exists() else "✗ not found"
-
-
-def _ensure_config_path(config_path: Path) -> None:
-    if not config_path.exists():
-        questionary.print(
-            f"\nConfig file not found: {config_path}\n"
-            "Create config/clean.yaml before continuing.\n",
-            style="bold fg:#ff6b6b",
-        )
-        raise SystemExit(1)
-
-
 def _show_summary(config: dict, config_path: Path) -> None:
     filters = config.get("filters", {})
     input_path = Path(config.get("input", {}).get("path", ""))
     output_dir = get_output_dir(config)
 
-    questionary.print("\n" + "─" * 52, style="fg:#888888")
-    questionary.print("  Cafeína Tesis — Data Cleaning", style="bold")
-    questionary.print(f"  Config: {config_path}", style="fg:#888888")
-    questionary.print("─" * 52, style="fg:#888888")
+    print_header("Cafeína Tesis — Data Cleaning", config_path)
 
-    questionary.print(f"\n  Input file:   {input_path}  {_status(input_path)}")
+    questionary.print(f"\n  Input file:   {input_path}  {status(input_path)}")
     questionary.print(f"  Output folder: {output_dir}")
 
     questionary.print("\n  Inclusion filters:")
     for key, label in FILTER_CHOICES:
-        active = _yes_no(bool(filters.get(key, False)))
+        active = yes_no(bool(filters.get(key, False)))
         questionary.print(f"    • {label}: {active}")
 
     if filters.get("apply_age_range"):
@@ -75,46 +51,9 @@ def _show_summary(config: dict, config_path: Path) -> None:
     questionary.print("")
 
 
-def _find_csv_files() -> list[Path]:
-    files = list(Path(".").glob("*.csv"))
-    data_dir = Path("data")
-    if data_dir.is_dir():
-        files.extend(data_dir.glob("*.csv"))
-    return sorted(set(files))
-
-
-def _pick_csv_file(current: Path) -> str | None:
-    csv_files = _find_csv_files()
-    choices: list[str | questionary.Choice] = []
-
-    for csv_file in csv_files:
-        marker = " (current)" if csv_file == current else ""
-        choices.append(questionary.Choice(title=f"{csv_file}{marker}", value=str(csv_file)))
-
-    choices.append(questionary.Choice(title="Enter a custom path…", value="__custom__"))
-    choices.append(questionary.Choice(title="← Back", value="__back__"))
-
-    selected = questionary.select(
-        "Select the Qualtrics CSV file:",
-        choices=choices,
-        style=STYLE,
-    ).ask()
-
-    if selected is None or selected == "__back__":
-        return None
-    if selected == "__custom__":
-        custom = questionary.path(
-            "Path to CSV file:",
-            default=str(current),
-            style=STYLE,
-        ).ask()
-        return custom
-    return selected
-
-
 def _edit_input(config: dict, config_path: Path) -> None:
     current = Path(config.get("input", {}).get("path", "data.csv"))
-    selected = _pick_csv_file(current)
+    selected = pick_csv_file(current)
     if not selected:
         return
 
@@ -135,13 +74,7 @@ def _edit_input(config: dict, config_path: Path) -> None:
 
 def _edit_output(config: dict, config_path: Path) -> None:
     current = str(get_output_dir(config))
-    new_dir = questionary.path(
-        "Output folder for cleaned files:",
-        default=current,
-        only_directories=True,
-        style=STYLE,
-    ).ask()
-
+    new_dir = pick_directory("Output folder for cleaned files:", current)
     if new_dir is None:
         return
 
@@ -246,7 +179,7 @@ def _run_cleaning(config: dict) -> None:
 
 
 def run_interactive(config_path: Path = DEFAULT_CONFIG) -> None:
-    _ensure_config_path(config_path)
+    ensure_config_path(config_path, "Create config/clean.yaml before continuing.")
 
     while True:
         config = load_config(config_path)

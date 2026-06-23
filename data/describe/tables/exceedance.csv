@@ -7,3 +7,7 @@ high_day_total,400,full_sample,422,166,39.34
 high_day_total,400,consumers_only,409,166,40.59
 high_day_total,200,full_sample,422,255,60.43
 high_day_total,200,consumers_only,409,255,62.35
+daily_average,500,full_sample,422,60,14.22
+daily_average,500,consumers_only,409,60,14.67
+high_day_total,500,full_sample,422,132,31.28
+high_day_total,500,consumers_only,409,132,32.27

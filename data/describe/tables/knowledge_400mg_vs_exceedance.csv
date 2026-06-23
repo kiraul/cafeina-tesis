@@ -1,0 +1,9 @@
+knows_400mg_limit,exceedance_measure,exceedance,n,pct_within_knowledge
+correct,daily_exceeds_400mg,exceeds,15,29.41
+correct,daily_exceeds_400mg,within_limit,36,70.59
+incorrect,daily_exceeds_400mg,exceeds,67,18.06
+incorrect,daily_exceeds_400mg,within_limit,304,81.94
+correct,high_day_exceeds_400mg,exceeds,26,50.98
+correct,high_day_exceeds_400mg,within_limit,25,49.02
+incorrect,high_day_exceeds_400mg,exceeds,140,37.74
+incorrect,high_day_exceeds_400mg,within_limit,231,62.26

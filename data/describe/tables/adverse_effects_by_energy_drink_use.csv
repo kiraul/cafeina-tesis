@@ -1,0 +1,13 @@
+option,group,n,endorsed_n,pct
+"Molestias del estómago o problemas gastrointestinales (como acidez, nausea, dolor de estómago o diarrea)",energy_drink_users,195,60,30.77
+"Molestias del estómago o problemas gastrointestinales (como acidez, nausea, dolor de estómago o diarrea)",non_energy_drink_users,227,83,36.56
+Palpitaciones/taquicardia,energy_drink_users,195,67,34.36
+Palpitaciones/taquicardia,non_energy_drink_users,227,65,28.63
+Temblores,energy_drink_users,195,46,23.59
+Temblores,non_energy_drink_users,227,34,14.98
+Dolores de cabeza,energy_drink_users,195,37,18.97
+Dolores de cabeza,non_energy_drink_users,227,27,11.89
+Incontinencia/urgencia de orinar,energy_drink_users,195,31,15.9
+Incontinencia/urgencia de orinar,non_energy_drink_users,227,29,12.78
+Otro,energy_drink_users,195,11,5.64
+Otro,non_energy_drink_users,227,26,11.45

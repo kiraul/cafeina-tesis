@@ -1,0 +1,563 @@
+{
+  "generated_at": "2026-06-23T04:35:33.256186+00:00",
+  "describe_dir": "data/describe",
+  "output_dir": "data/formatted_tables",
+  "analytic_n": 422,
+  "exported_count": 79,
+  "tables": [
+    {
+      "table_key": "adverse_by_energy_drink_use",
+      "caption": "Adverse by energy drink use",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/adverse_by_energy_drink_use.csv",
+      "output_png": "data/formatted_tables/adverse_by_energy_drink_use.png"
+    },
+    {
+      "table_key": "adverse_effects",
+      "caption": "Efectos adversos endosados (multi-selección)",
+      "schema": "multiselect",
+      "source_csv": "data/describe/tables/adverse_effects.csv",
+      "output_png": "data/formatted_tables/adverse_effects.png"
+    },
+    {
+      "table_key": "adverse_effects_by_energy_drink_use",
+      "caption": "Adverse effects by energy drink use",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/adverse_effects_by_energy_drink_use.csv",
+      "output_png": "data/formatted_tables/adverse_effects_by_energy_drink_use.png"
+    },
+    {
+      "table_key": "age_summary",
+      "caption": "Edad de los participantes (años)",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/age_summary.csv",
+      "output_png": "data/formatted_tables/age_summary.png"
+    },
+    {
+      "table_key": "anxiety_stress",
+      "caption": "Ansiedad, estrés o ataques de pánico",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/anxiety_stress.csv",
+      "output_png": "data/formatted_tables/anxiety_stress.png"
+    },
+    {
+      "table_key": "attitude_QID13_5",
+      "caption": "Attitude qid13 5",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/attitude_QID13_5.csv",
+      "output_png": "data/formatted_tables/attitude_QID13_5.png"
+    },
+    {
+      "table_key": "attitude_QID13_5_agreement",
+      "caption": "Attitude qid13 5 agreement",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/attitude_QID13_5_agreement.csv",
+      "output_png": "data/formatted_tables/attitude_QID13_5_agreement.png"
+    },
+    {
+      "table_key": "attitude_QID13_6",
+      "caption": "Attitude qid13 6",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/attitude_QID13_6.csv",
+      "output_png": "data/formatted_tables/attitude_QID13_6.png"
+    },
+    {
+      "table_key": "attitude_QID13_6_agreement",
+      "caption": "Attitude qid13 6 agreement",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/attitude_QID13_6_agreement.csv",
+      "output_png": "data/formatted_tables/attitude_QID13_6_agreement.png"
+    },
+    {
+      "table_key": "attitude_QID13_7",
+      "caption": "Attitude qid13 7",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/attitude_QID13_7.csv",
+      "output_png": "data/formatted_tables/attitude_QID13_7.png"
+    },
+    {
+      "table_key": "attitude_QID13_7_agreement",
+      "caption": "Attitude qid13 7 agreement",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/attitude_QID13_7_agreement.csv",
+      "output_png": "data/formatted_tables/attitude_QID13_7_agreement.png"
+    },
+    {
+      "table_key": "bedtime_within_6h",
+      "caption": "Bedtime within 6h",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/bedtime_within_6h.csv",
+      "output_png": "data/formatted_tables/bedtime_within_6h.png"
+    },
+    {
+      "table_key": "beverage_counts_among_consumers",
+      "caption": "Beverage counts among consumers",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/beverage_counts_among_consumers.csv",
+      "output_png": "data/formatted_tables/beverage_counts_among_consumers.png"
+    },
+    {
+      "table_key": "by_caffeine_budget",
+      "caption": "By caffeine budget",
+      "schema": "stratified",
+      "source_csv": "data/describe/tables/by_caffeine_budget.csv",
+      "output_png": "data/formatted_tables/by_caffeine_budget.png"
+    },
+    {
+      "table_key": "by_financial_support_primary",
+      "caption": "By financial support primary",
+      "schema": "stratified",
+      "source_csv": "data/describe/tables/by_financial_support_primary.csv",
+      "output_png": "data/formatted_tables/by_financial_support_primary.png"
+    },
+    {
+      "table_key": "by_gender",
+      "caption": "By gender",
+      "schema": "stratified",
+      "source_csv": "data/describe/tables/by_gender.csv",
+      "output_png": "data/formatted_tables/by_gender.png"
+    },
+    {
+      "table_key": "by_intake_tertile",
+      "caption": "By intake tertile",
+      "schema": "stratified",
+      "source_csv": "data/describe/tables/by_intake_tertile.csv",
+      "output_png": "data/formatted_tables/by_intake_tertile.png"
+    },
+    {
+      "table_key": "by_knowledge_tertile",
+      "caption": "By knowledge tertile",
+      "schema": "stratified",
+      "source_csv": "data/describe/tables/by_knowledge_tertile.csv",
+      "output_png": "data/formatted_tables/by_knowledge_tertile.png"
+    },
+    {
+      "table_key": "by_self_informedness",
+      "caption": "By self informedness",
+      "schema": "stratified",
+      "source_csv": "data/describe/tables/by_self_informedness.csv",
+      "output_png": "data/formatted_tables/by_self_informedness.png"
+    },
+    {
+      "table_key": "by_year_of_study",
+      "caption": "By year of study",
+      "schema": "stratified",
+      "source_csv": "data/describe/tables/by_year_of_study.csv",
+      "output_png": "data/formatted_tables/by_year_of_study.png"
+    },
+    {
+      "table_key": "caffeine_budget",
+      "caption": "Presupuesto personal para bebidas con cafeína",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/caffeine_budget.csv",
+      "output_png": "data/formatted_tables/caffeine_budget.png"
+    },
+    {
+      "table_key": "career",
+      "caption": "Distribución por carrera (top 10 + Otro)",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/career.csv",
+      "output_png": "data/formatted_tables/career.png"
+    },
+    {
+      "table_key": "consumption_typology",
+      "caption": "Tipología de consumo de cafeína",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/consumption_typology.csv",
+      "output_png": "data/formatted_tables/consumption_typology.png"
+    },
+    {
+      "table_key": "counterfactual_would_consume_more",
+      "caption": "Counterfactual would consume more",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/counterfactual_would_consume_more.csv",
+      "output_png": "data/formatted_tables/counterfactual_would_consume_more.png"
+    },
+    {
+      "table_key": "energy_drink_brands",
+      "caption": "Energy drink brands",
+      "schema": "multiselect",
+      "source_csv": "data/describe/tables/energy_drink_brands.csv",
+      "output_png": "data/formatted_tables/energy_drink_brands.png"
+    },
+    {
+      "table_key": "energy_drink_frequency",
+      "caption": "Energy drink frequency",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/energy_drink_frequency.csv",
+      "output_png": "data/formatted_tables/energy_drink_frequency.png"
+    },
+    {
+      "table_key": "exceedance",
+      "caption": "Proporción que excede umbrales de ingesta (mg/día)",
+      "schema": "exceedance",
+      "source_csv": "data/describe/tables/exceedance.csv",
+      "output_png": "data/formatted_tables/exceedance.png"
+    },
+    {
+      "table_key": "financial_support",
+      "caption": "Tipos de apoyo financiero (multi-selección)",
+      "schema": "multiselect",
+      "source_csv": "data/describe/tables/financial_support.csv",
+      "output_png": "data/formatted_tables/financial_support.png"
+    },
+    {
+      "table_key": "gate_prevalence",
+      "caption": "Prevalencia de consumo por fuente de cafeína",
+      "schema": "gate_prevalence",
+      "source_csv": "data/describe/tables/gate_prevalence.csv",
+      "output_png": "data/formatted_tables/gate_prevalence.png"
+    },
+    {
+      "table_key": "gender",
+      "caption": "Distribución por sexo",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/gender.csv",
+      "output_png": "data/formatted_tables/gender.png"
+    },
+    {
+      "table_key": "health_conditions",
+      "caption": "Condiciones de salud autorreportadas",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/health_conditions.csv",
+      "output_png": "data/formatted_tables/health_conditions.png"
+    },
+    {
+      "table_key": "intake_400mg_demographics_chi2",
+      "caption": "Pruebas χ²: demografía por grupo de ingesta (≤400 vs >400 mg/día)",
+      "schema": "chi2_summary",
+      "source_csv": "data/describe/tables/intake_400mg_demographics_chi2.csv",
+      "output_png": "data/formatted_tables/intake_400mg_demographics_chi2.png"
+    },
+    {
+      "table_key": "intake_400mg_vs_caffeine_budget",
+      "caption": "Comparación por grupo de ingesta: caffeine budget",
+      "schema": "intake_crosstab",
+      "source_csv": "data/describe/tables/intake_400mg_vs_caffeine_budget.csv",
+      "output_png": "data/formatted_tables/intake_400mg_vs_caffeine_budget.png"
+    },
+    {
+      "table_key": "intake_400mg_vs_career",
+      "caption": "Comparación por grupo de ingesta: career",
+      "schema": "intake_crosstab",
+      "source_csv": "data/describe/tables/intake_400mg_vs_career.csv",
+      "output_png": "data/formatted_tables/intake_400mg_vs_career.png"
+    },
+    {
+      "table_key": "intake_400mg_vs_financial_support_gratuidad",
+      "caption": "Comparación por grupo de ingesta: financial support gratuidad",
+      "schema": "intake_crosstab",
+      "source_csv": "data/describe/tables/intake_400mg_vs_financial_support_gratuidad.csv",
+      "output_png": "data/formatted_tables/intake_400mg_vs_financial_support_gratuidad.png"
+    },
+    {
+      "table_key": "intake_400mg_vs_gender",
+      "caption": "Comparación por grupo de ingesta: gender",
+      "schema": "intake_crosstab",
+      "source_csv": "data/describe/tables/intake_400mg_vs_gender.csv",
+      "output_png": "data/formatted_tables/intake_400mg_vs_gender.png"
+    },
+    {
+      "table_key": "intake_400mg_vs_transport_metro",
+      "caption": "Comparación por grupo de ingesta: transport metro",
+      "schema": "intake_crosstab",
+      "source_csv": "data/describe/tables/intake_400mg_vs_transport_metro.csv",
+      "output_png": "data/formatted_tables/intake_400mg_vs_transport_metro.png"
+    },
+    {
+      "table_key": "intake_400mg_vs_year_of_study",
+      "caption": "Comparación por grupo de ingesta: year of study",
+      "schema": "intake_crosstab",
+      "source_csv": "data/describe/tables/intake_400mg_vs_year_of_study.csv",
+      "output_png": "data/formatted_tables/intake_400mg_vs_year_of_study.png"
+    },
+    {
+      "table_key": "intake_additional_caffeine_mg",
+      "caption": "Intake additional caffeine mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_additional_caffeine_mg.csv",
+      "output_png": "data/formatted_tables/intake_additional_caffeine_mg.png"
+    },
+    {
+      "table_key": "intake_additional_coffee_mg",
+      "caption": "Intake additional coffee mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_additional_coffee_mg.csv",
+      "output_png": "data/formatted_tables/intake_additional_coffee_mg.png"
+    },
+    {
+      "table_key": "intake_additional_energy_drink_mg",
+      "caption": "Intake additional energy drink mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_additional_energy_drink_mg.csv",
+      "output_png": "data/formatted_tables/intake_additional_energy_drink_mg.png"
+    },
+    {
+      "table_key": "intake_additional_other_mg",
+      "caption": "Intake additional other mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_additional_other_mg.csv",
+      "output_png": "data/formatted_tables/intake_additional_other_mg.png"
+    },
+    {
+      "table_key": "intake_additional_soda_mg",
+      "caption": "Intake additional soda mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_additional_soda_mg.csv",
+      "output_png": "data/formatted_tables/intake_additional_soda_mg.png"
+    },
+    {
+      "table_key": "intake_additional_tea_mg",
+      "caption": "Intake additional tea mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_additional_tea_mg.csv",
+      "output_png": "data/formatted_tables/intake_additional_tea_mg.png"
+    },
+    {
+      "table_key": "intake_coffee_mg",
+      "caption": "Intake coffee mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_coffee_mg.csv",
+      "output_png": "data/formatted_tables/intake_coffee_mg.png"
+    },
+    {
+      "table_key": "intake_daily_caffeine_mg",
+      "caption": "Intake daily caffeine mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_daily_caffeine_mg.csv",
+      "output_png": "data/formatted_tables/intake_daily_caffeine_mg.png"
+    },
+    {
+      "table_key": "intake_energy_drink_mg",
+      "caption": "Intake energy drink mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_energy_drink_mg.csv",
+      "output_png": "data/formatted_tables/intake_energy_drink_mg.png"
+    },
+    {
+      "table_key": "intake_high_day_caffeine_mg",
+      "caption": "Intake high day caffeine mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_high_day_caffeine_mg.csv",
+      "output_png": "data/formatted_tables/intake_high_day_caffeine_mg.png"
+    },
+    {
+      "table_key": "intake_other_mg",
+      "caption": "Intake other mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_other_mg.csv",
+      "output_png": "data/formatted_tables/intake_other_mg.png"
+    },
+    {
+      "table_key": "intake_soda_mg",
+      "caption": "Intake soda mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_soda_mg.csv",
+      "output_png": "data/formatted_tables/intake_soda_mg.png"
+    },
+    {
+      "table_key": "intake_tea_mg",
+      "caption": "Intake tea mg",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/intake_tea_mg.csv",
+      "output_png": "data/formatted_tables/intake_tea_mg.png"
+    },
+    {
+      "table_key": "knowledge_400mg_vs_exceedance",
+      "caption": "Knowledge 400mg vs exceedance",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/knowledge_400mg_vs_exceedance.csv",
+      "output_png": "data/formatted_tables/knowledge_400mg_vs_exceedance.png"
+    },
+    {
+      "table_key": "labels_recalled",
+      "caption": "Labels recalled",
+      "schema": "multiselect",
+      "source_csv": "data/describe/tables/labels_recalled.csv",
+      "output_png": "data/formatted_tables/labels_recalled.png"
+    },
+    {
+      "table_key": "manual_intake_text_summary",
+      "caption": "Manual intake text summary",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/manual_intake_text_summary.csv",
+      "output_png": "data/formatted_tables/manual_intake_text_summary.png"
+    },
+    {
+      "table_key": "motives_coffee_tea",
+      "caption": "Motives coffee tea",
+      "schema": "multiselect",
+      "source_csv": "data/describe/tables/motives_coffee_tea.csv",
+      "output_png": "data/formatted_tables/motives_coffee_tea.png"
+    },
+    {
+      "table_key": "motives_energy_drinks",
+      "caption": "Motives energy drinks",
+      "schema": "multiselect",
+      "source_csv": "data/describe/tables/motives_energy_drinks.csv",
+      "output_png": "data/formatted_tables/motives_energy_drinks.png"
+    },
+    {
+      "table_key": "perceived_vs_actual_intake",
+      "caption": "Perceived vs actual intake",
+      "schema": "crosstab",
+      "source_csv": "data/describe/tables/perceived_vs_actual_intake.csv",
+      "output_png": "data/formatted_tables/perceived_vs_actual_intake.png"
+    },
+    {
+      "table_key": "perceived_vs_intake_tertile",
+      "caption": "Perceived vs intake tertile",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/perceived_vs_intake_tertile.csv",
+      "output_png": "data/formatted_tables/perceived_vs_intake_tertile.png"
+    },
+    {
+      "table_key": "quiz_confidence",
+      "caption": "Confianza en las respuestas del cuestionario",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/quiz_confidence.csv",
+      "output_png": "data/formatted_tables/quiz_confidence.png"
+    },
+    {
+      "table_key": "quiz_domains",
+      "caption": "Aciertos por dominio del cuestionario",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/quiz_domains.csv",
+      "output_png": "data/formatted_tables/quiz_domains.png"
+    },
+    {
+      "table_key": "quiz_items",
+      "caption": "Aciertos por ítem del cuestionario",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/quiz_items.csv",
+      "output_png": "data/formatted_tables/quiz_items.png"
+    },
+    {
+      "table_key": "quiz_total",
+      "caption": "Puntaje total del cuestionario de conocimientos",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/quiz_total.csv",
+      "output_png": "data/formatted_tables/quiz_total.png"
+    },
+    {
+      "table_key": "sample_size",
+      "caption": "Tamaño de la muestra analítica",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/sample_size.csv",
+      "output_png": "data/formatted_tables/sample_size.png"
+    },
+    {
+      "table_key": "section_completion",
+      "caption": "Completitud por sección del cuestionario",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/section_completion.csv",
+      "output_png": "data/formatted_tables/section_completion.png"
+    },
+    {
+      "table_key": "seen_labels",
+      "caption": "Seen labels",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/seen_labels.csv",
+      "output_png": "data/formatted_tables/seen_labels.png"
+    },
+    {
+      "table_key": "self_informedness",
+      "caption": "Autopercepción de conocimiento sobre cafeína",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/self_informedness.csv",
+      "output_png": "data/formatted_tables/self_informedness.png"
+    },
+    {
+      "table_key": "self_informedness_vs_quiz_tertile",
+      "caption": "Self informedness vs quiz tertile",
+      "schema": "crosstab",
+      "source_csv": "data/describe/tables/self_informedness_vs_quiz_tertile.csv",
+      "output_png": "data/formatted_tables/self_informedness_vs_quiz_tertile.png"
+    },
+    {
+      "table_key": "self_perceived_intake",
+      "caption": "Self perceived intake",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/self_perceived_intake.csv",
+      "output_png": "data/formatted_tables/self_perceived_intake.png"
+    },
+    {
+      "table_key": "situations_coffee_tea",
+      "caption": "Situations coffee tea",
+      "schema": "multiselect",
+      "source_csv": "data/describe/tables/situations_coffee_tea.csv",
+      "output_png": "data/formatted_tables/situations_coffee_tea.png"
+    },
+    {
+      "table_key": "situations_energy_drinks",
+      "caption": "Situations energy drinks",
+      "schema": "multiselect",
+      "source_csv": "data/describe/tables/situations_energy_drinks.csv",
+      "output_png": "data/formatted_tables/situations_energy_drinks.png"
+    },
+    {
+      "table_key": "sleep_anxiety_by_ed_use",
+      "caption": "Sleep anxiety by ed use",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/sleep_anxiety_by_ed_use.csv",
+      "output_png": "data/formatted_tables/sleep_anxiety_by_ed_use.png"
+    },
+    {
+      "table_key": "sleep_anxiety_by_intake_tertile",
+      "caption": "Sleep anxiety by intake tertile",
+      "schema": "generic",
+      "source_csv": "data/describe/tables/sleep_anxiety_by_intake_tertile.csv",
+      "output_png": "data/formatted_tables/sleep_anxiety_by_intake_tertile.png"
+    },
+    {
+      "table_key": "sleep_problems",
+      "caption": "Problemas de sueño",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/sleep_problems.csv",
+      "output_png": "data/formatted_tables/sleep_problems.png"
+    },
+    {
+      "table_key": "soda_variant_preference",
+      "caption": "Soda variant preference",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/soda_variant_preference.csv",
+      "output_png": "data/formatted_tables/soda_variant_preference.png"
+    },
+    {
+      "table_key": "sources_used",
+      "caption": "Número de fuentes de cafeína utilizadas",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/sources_used.csv",
+      "output_png": "data/formatted_tables/sources_used.png"
+    },
+    {
+      "table_key": "survey_duration",
+      "caption": "Duración de la encuesta (segundos)",
+      "schema": "numeric_summary",
+      "source_csv": "data/describe/tables/survey_duration.csv",
+      "output_png": "data/formatted_tables/survey_duration.png"
+    },
+    {
+      "table_key": "transport",
+      "caption": "Modos de transporte (multi-selección)",
+      "schema": "multiselect",
+      "source_csv": "data/describe/tables/transport.csv",
+      "output_png": "data/formatted_tables/transport.png"
+    },
+    {
+      "table_key": "withdrawal",
+      "caption": "Síntomas de abstinencia al omitir cafeína",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/withdrawal.csv",
+      "output_png": "data/formatted_tables/withdrawal.png"
+    },
+    {
+      "table_key": "year_of_study",
+      "caption": "Distribución por año de estudio",
+      "schema": "frequency",
+      "source_csv": "data/describe/tables/year_of_study.csv",
+      "output_png": "data/formatted_tables/year_of_study.png"
+    }
+  ],
+  "errors": []
+}

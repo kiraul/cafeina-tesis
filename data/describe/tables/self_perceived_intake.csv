@@ -1,0 +1,6 @@
+variable,value,n,pct,valid_n
+self_perceived_intake,No tomó cafeína,50,11.9,420
+self_perceived_intake,"Tomó mucha cafeína, pero no demasiado",98,23.33,420
+self_perceived_intake,Tomó más cafeína que el límite diario seguro,25,5.95,420
+self_perceived_intake,Tomó solo un poco de cafeína,106,25.24,420
+self_perceived_intake,Tomó una cantidad normal/seguro,141,33.57,420

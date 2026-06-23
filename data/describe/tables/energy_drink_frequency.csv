@@ -1,0 +1,10 @@
+metric,n,pct_of_sample,pct_of_ed_gate_yes,value,consumer_n
+energy_drink_gate_yes,195.0,46.21,,,
+energy_drink_daily_user,133.0,,68.21,,
+mean_units_among_ed_users,,,,1.19,195.0
+median_units_among_ed_users,,,,1.0,195.0
+mean_units_among_daily_ed_users,,,,1.75,133.0
+units_bin_0,62.0,,31.79,,
+units_bin_1,69.0,,35.38,,
+units_bin_2plus,51.0,,26.15,,
+mean_high_day_uplift_ratio,,,,0.78,350.0

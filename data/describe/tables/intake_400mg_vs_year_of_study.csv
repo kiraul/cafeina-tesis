@@ -1,0 +1,9 @@
+variable,category,under_400_n,under_400_pct,over_400_n,over_400_pct,total_n,under_400_pct_row,over_400_pct_row
+year_of_study,1,106,31.18,25,30.49,131,80.92,19.08
+year_of_study,2,49,14.41,17,20.73,66,74.24,25.76
+year_of_study,3,70,20.59,17,20.73,87,80.46,19.54
+year_of_study,4,66,19.41,12,14.63,78,84.62,15.38
+year_of_study,5,23,6.76,7,8.54,30,76.67,23.33
+year_of_study,6,25,7.35,4,4.88,29,86.21,13.79
+year_of_study,7+,1,0.29,0,0.0,1,100.0,0.0
+year_of_study,Total,340,100.0,82,100.0,422,,

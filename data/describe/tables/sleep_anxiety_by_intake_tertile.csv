@@ -1,0 +1,13 @@
+health_variable,intake_tertile,value,n,pct_within_tertile
+sleep_problems,Low,No,60,42.55
+sleep_problems,Low,Sí,41,29.08
+sleep_problems,Medium,No,55,39.29
+sleep_problems,Medium,Sí,67,47.86
+sleep_problems,High,No,67,47.52
+sleep_problems,High,Sí,59,41.84
+anxiety_stress,Low,No,54,38.3
+anxiety_stress,Low,Sí,47,33.33
+anxiety_stress,Medium,No,55,39.29
+anxiety_stress,Medium,Sí,67,47.86
+anxiety_stress,High,No,63,44.68
+anxiety_stress,High,Sí,63,44.68

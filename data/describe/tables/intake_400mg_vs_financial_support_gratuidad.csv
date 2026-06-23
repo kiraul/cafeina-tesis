@@ -1,0 +1,4 @@
+variable,category,under_400_n,under_400_pct,over_400_n,over_400_pct,total_n,under_400_pct_row,over_400_pct_row
+financial_support_gratuidad,Gratuidad,106,31.36,41,50.0,147,72.11,27.89
+financial_support_gratuidad,No Gratuidad,232,68.64,41,50.0,273,84.98,15.02
+financial_support_gratuidad,Total,338,100.0,82,100.0,420,,

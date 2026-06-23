@@ -1,0 +1,5 @@
+variable,category,under_400_n,under_400_pct,over_400_n,over_400_pct,total_n,under_400_pct_row,over_400_pct_row
+gender,Hombre,124,36.58,31,37.8,155,80.0,20.0
+gender,Mujer,207,61.06,48,58.54,255,81.18,18.82
+gender,Otro,8,2.36,3,3.66,11,72.73,27.27
+gender,Total,339,100.0,82,100.0,421,,

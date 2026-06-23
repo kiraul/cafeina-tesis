@@ -1,0 +1,8 @@
+stratifier,level,n,mean_daily_caffeine_mg,median_daily_caffeine_mg,mean_high_day_caffeine_mg,median_high_day_caffeine_mg,mean_additional_caffeine_mg,pct_exceeds_200mg,pct_exceeds_400mg,pct_high_day_exceeds_400mg,pct_exceeds_500mg,energy_drink_prevalence_pct,mean_energy_drink_mg,mean_quiz_score,mean_quiz_domain_caffeine_content,mean_quiz_domain_comparative_potency,mean_quiz_domain_safety_risk,mean_quiz_domain_ingredients_myths
+financial_support_primary,Apoyo familiar (parcial),3,93.67,0.0,93.67,0.0,0.0,33.33,0.0,0.0,0.0,66.67,70.0,5.67,0.33,0.67,4.0,0.67
+financial_support_primary,"Beca (JUNAEB, Bicentenario, Nuevo Milenio...)",45,288.84,200.0,517.73,400.0,228.89,48.89,17.78,48.89,15.56,37.78,67.1,9.13,1.24,1.04,5.98,0.87
+financial_support_primary,"Crédito estudiantil (CAE, FSCU...)",75,216.86,148.0,350.51,243.0,133.65,40.0,14.67,30.67,9.33,42.67,63.65,8.65,1.15,1.08,5.57,0.85
+financial_support_primary,Gratuidad,147,304.07,233.0,480.22,341.0,176.15,57.14,27.89,45.58,21.77,54.42,93.74,7.86,1.18,0.83,5.07,0.78
+financial_support_primary,Ninguno-- el apoyo económico de mi familia paga para mis estudios completamente,137,210.94,163.12,346.27,260.0,135.33,42.34,13.87,34.31,8.03,40.88,39.55,8.57,1.27,1.04,5.3,0.96
+financial_support_primary,No sé,8,256.38,150.0,539.88,488.5,283.5,25.0,25.0,62.5,25.0,62.5,25.0,5.62,0.88,0.5,3.88,0.38
+financial_support_primary,Trabajo personal durante mis estudios,5,356.3,132.5,734.9,158.0,378.6,20.0,20.0,40.0,20.0,60.0,112.0,9.8,2.0,0.8,5.8,1.2

@@ -1,0 +1,16 @@
+perceived,intake_tertile,n,pct_within_row,pct_within_col
+No tomó cafeína,Low,37,74.0,26.24
+No tomó cafeína,Medium,12,24.0,8.7
+No tomó cafeína,High,1,2.0,0.71
+"Tomó mucha cafeína, pero no demasiado",Low,12,12.24,8.51
+"Tomó mucha cafeína, pero no demasiado",Medium,25,25.51,18.12
+"Tomó mucha cafeína, pero no demasiado",High,61,62.24,43.26
+Tomó más cafeína que el límite diario seguro,Low,3,12.0,2.13
+Tomó más cafeína que el límite diario seguro,Medium,2,8.0,1.45
+Tomó más cafeína que el límite diario seguro,High,20,80.0,14.18
+Tomó solo un poco de cafeína,Low,49,46.23,34.75
+Tomó solo un poco de cafeína,Medium,40,37.74,28.99
+Tomó solo un poco de cafeína,High,17,16.04,12.06
+Tomó una cantidad normal/seguro,Low,40,28.37,28.37
+Tomó una cantidad normal/seguro,Medium,59,41.84,42.75
+Tomó una cantidad normal/seguro,High,42,29.79,29.79

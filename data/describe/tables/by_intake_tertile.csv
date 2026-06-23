@@ -1,0 +1,4 @@
+stratifier,level,n,mean_daily_caffeine_mg,median_daily_caffeine_mg,mean_high_day_caffeine_mg,median_high_day_caffeine_mg,mean_additional_caffeine_mg,pct_exceeds_200mg,pct_exceeds_400mg,pct_high_day_exceeds_400mg,pct_exceeds_500mg,energy_drink_prevalence_pct,mean_energy_drink_mg,mean_quiz_score,mean_quiz_domain_caffeine_content,mean_quiz_domain_comparative_potency,mean_quiz_domain_safety_risk,mean_quiz_domain_ingredients_myths
+intake_tertile,High,141,532.0,465.0,843.11,712.0,311.11,100.0,58.16,90.07,42.55,74.47,175.32,8.71,1.39,0.96,5.48,0.88
+intake_tertile,Low,141,36.97,0.0,75.18,35.0,38.21,0.0,0.0,0.71,0.0,26.24,1.08,7.4,0.99,0.98,4.71,0.72
+intake_tertile,Medium,140,193.51,192.0,334.42,294.0,140.91,40.71,0.0,27.14,0.0,37.86,22.07,8.9,1.24,0.94,5.76,0.96

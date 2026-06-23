@@ -1,0 +1,7 @@
+variable,category,under_400_n,under_400_pct,over_400_n,over_400_pct,total_n,under_400_pct_row,over_400_pct_row
+caffeine_budget,No sé,10,2.94,1,1.22,11,90.91,9.09
+caffeine_budget,No tengo un presupuesto en general,123,36.18,13,15.85,136,90.44,9.56
+caffeine_budget,"No, no hay suficiente dinero en el presupuesto para esos",33,9.71,3,3.66,36,91.67,8.33
+caffeine_budget,"Sí, suficiente para su consumo diario/frecuente",75,22.06,41,50.0,116,64.66,35.34
+caffeine_budget,"Sí, suficiente para tenerlo como lujo de vez en cuando",99,29.12,24,29.27,123,80.49,19.51
+caffeine_budget,Total,340,100.0,82,100.0,422,,

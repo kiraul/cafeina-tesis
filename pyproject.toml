@@ -11,12 +11,15 @@ dependencies = [
     "pandas>=2.0",
     "ruamel.yaml>=0.18",
     "questionary>=2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
 ]
 
 [project.scripts]
 clean-data = "cafeina_tesis.cli.clean_data:main"
 estimate-intake = "cafeina_tesis.cli.estimate_intake:main"
 describe-data = "cafeina_tesis.cli.describe_data:main"
+format-tables = "cafeina_tesis.cli.format_tables:main"
 
 [tool.setuptools.packages.find]
 include = ["cafeina_tesis*"]

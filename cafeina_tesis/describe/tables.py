@@ -12,16 +12,61 @@ from cafeina_tesis.cleaning.quality import (
     DEFAULT_KNOWLEDGE_COLUMNS,
     count_answered,
 )
+from cafeina_tesis.describe.derived import (
+    add_describe_derived_columns,
+    compute_energy_drink_units,
+    domain_scores,
+    manual_text_summary,
+)
 from cafeina_tesis.describe.stats import (
     multiselect_endorsements,
     n_pct_table,
     numeric_summary,
+    parse_multiselect_response,
     tertile_labels,
     top_n_plus_other,
 )
 from cafeina_tesis.intake.compute import _is_yes
 
 YES = "Sí"
+
+
+def _ms_opts(config: dict[str, Any], column: str) -> list[str]:
+    return list(config.get("multiselect_options", {}).get(column, []))
+
+
+def _ms(series: pd.Series, label: str, config: dict[str, Any], column: str) -> pd.DataFrame:
+    return multiselect_endorsements(series, label, known_options=_ms_opts(config, column))
+
+
+def _crosstab_bidirectional(
+    frame: pd.DataFrame,
+    row_col: str,
+    col_col: str,
+    *,
+    row_label: str,
+    col_label: str,
+) -> pd.DataFrame:
+    cross = (
+        frame[[row_col, col_col]]
+        .dropna()
+        .groupby([row_col, col_col], observed=True)
+        .size()
+        .reset_index(name="n")
+    )
+    if cross.empty:
+        return cross
+    cross = cross.rename(columns={row_col: row_label, col_col: col_label})
+    row_totals = cross.groupby(row_label, observed=True)["n"].transform("sum")
+    col_totals = cross.groupby(col_label, observed=True)["n"].transform("sum")
+    cross["pct_within_row"] = (cross["n"] / row_totals * 100).round(2)
+    cross["pct_within_col"] = (cross["n"] / col_totals * 100).round(2)
+    return cross
+
+
+def prepare_describe_frame(df: pd.DataFrame, config: dict[str, Any]) -> pd.DataFrame:
+    return add_describe_derived_columns(df, config)
+
 
 
 def _gate_prevalence(df: pd.DataFrame, gates: dict[str, str]) -> pd.DataFrame:
@@ -98,11 +143,11 @@ def build_demographics_table(df: pd.DataFrame, config: dict[str, Any]) -> dict[s
 
     transport_col = cols.get("transport")
     if transport_col and transport_col in df.columns:
-        tables["transport"] = multiselect_endorsements(df[transport_col], "transport")
+        tables["transport"] = _ms(df[transport_col], "transport", config, transport_col)
 
     support_col = cols.get("financial_support")
     if support_col and support_col in df.columns:
-        tables["financial_support"] = multiselect_endorsements(df[support_col], "financial_support")
+        tables["financial_support"] = _ms(df[support_col], "financial_support", config, support_col)
 
     duration_col = cols.get("duration", "duration")
     if duration_col in df.columns:
@@ -159,20 +204,48 @@ def build_consumption_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[s
         ("high_day_exceeds_400mg", 400, "high_day_total"),
         ("high_day_exceeds_200mg", 200, "high_day_total"),
     ]
+    t500 = float(config.get("thresholds", {}).get("exceeds_500mg", 500))
+    if "daily_caffeine_mg" in df.columns:
+        exceed_specs.extend(
+            [
+                ("exceeds_500mg", t500, "daily_average"),
+                ("high_day_exceeds_500mg", t500, "high_day_total"),
+            ]
+        )
+
+    def _exceed_mask(key: str, threshold: float, measure: str) -> pd.Series | None:
+        if key in df.columns:
+            if key in intake:
+                col = intake.get(key)
+                if col and col in df.columns:
+                    return df[col].fillna(False).astype(bool)
+            if key == "exceeds_500mg" and "exceeds_500mg" in df.columns:
+                return df["exceeds_500mg"]
+            if key == "high_day_exceeds_500mg" and "high_day_exceeds_500mg" in df.columns:
+                return df["high_day_exceeds_500mg"]
+        total_col = intake.get("total", "daily_caffeine_mg")
+        high_col = intake.get("high_day_total", "high_day_caffeine_mg")
+        if measure == "daily_average" and total_col in df.columns:
+            return df[total_col] > threshold
+        if measure == "high_day_total" and high_col in df.columns:
+            return df[high_col] > threshold
+        return None
+
     for key, label, measure in exceed_specs:
-        column = intake.get(key)
-        if column not in df.columns:
+        exceed_mask = _exceed_mask(key, label, measure)
+        if exceed_mask is None:
             continue
         for scope, mask in [("full_sample", pd.Series(True, index=df.index)), ("consumers_only", consumer_mask)]:
             if scope == "consumers_only" and consumer_mask is None:
                 continue
-            subset = df.loc[mask.fillna(False) if scope == "consumers_only" else mask, column]
-            n = len(subset.dropna())
-            exceeded = int(subset.fillna(False).astype(bool).sum())
+            scope_mask = mask.fillna(False) if scope == "consumers_only" else mask
+            subset_mask = exceed_mask & scope_mask
+            n = int(scope_mask.sum())
+            exceeded = int(subset_mask.sum())
             exceed_rows.append(
                 {
                     "measure": measure,
-                    "threshold_mg": label,
+                    "threshold_mg": int(label),
                     "scope": scope,
                     "n": n,
                     "exceeded_n": exceeded,
@@ -189,7 +262,7 @@ def build_consumption_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[s
     brand_col = cols.get("energy_drink_brands")
     if brand_col and brand_col in df.columns:
         ed_users = df[gates.get("energy_drinks", "QID39")].map(_is_yes) if gates.get("energy_drinks") in df.columns else pd.Series(True, index=df.index)
-        tables["energy_drink_brands"] = multiselect_endorsements(df.loc[ed_users, brand_col], "energy_drink_brands")
+        tables["energy_drink_brands"] = _ms(df.loc[ed_users, brand_col], "energy_drink_brands", config, brand_col)
 
     for timing_key, label in [
         ("bedtime_within_6h", "bedtime_within_6h"),
@@ -204,9 +277,79 @@ def build_consumption_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[s
         if timing_key == "bedtime_within_6h":
             tables[label] = n_pct_table(df[column], label)
         else:
-            tables[label] = multiselect_endorsements(df[column], label)
+            tables[label] = _ms(df[column], label, config, column)
 
     perceived_col = cols.get("self_perceived_intake")
+    if perceived_col in df.columns:
+        tables["self_perceived_intake"] = n_pct_table(df[perceived_col], "self_perceived_intake")
+
+    ed_gate = gates.get("energy_drinks", "QID39")
+    if ed_gate in df.columns:
+        ed_yes = df[ed_gate].map(_is_yes)
+        ed_n = int(ed_yes.sum())
+        units = df["energy_drink_units_per_day"] if "energy_drink_units_per_day" in df.columns else compute_energy_drink_units(df, ed_gate)
+        ed_users = df.loc[ed_yes]
+        ed_units = units.loc[ed_yes]
+        daily_user_n = int((ed_units > 0).sum())
+        freq_rows = [
+            {
+                "metric": "energy_drink_gate_yes",
+                "n": ed_n,
+                "pct_of_sample": round(ed_n / len(df) * 100, 2) if len(df) else 0.0,
+            },
+            {
+                "metric": "energy_drink_daily_user",
+                "n": daily_user_n,
+                "pct_of_ed_gate_yes": round(daily_user_n / ed_n * 100, 2) if ed_n else 0.0,
+            },
+        ]
+        if daily_user_n > 0:
+            active = ed_units[ed_units > 0]
+            freq_rows.extend(
+                [
+                    {
+                        "metric": "mean_units_among_ed_users",
+                        "value": round(float(ed_units.mean()), 2),
+                        "consumer_n": ed_n,
+                    },
+                    {
+                        "metric": "median_units_among_ed_users",
+                        "value": round(float(ed_units.median()), 2),
+                        "consumer_n": ed_n,
+                    },
+                    {
+                        "metric": "mean_units_among_daily_ed_users",
+                        "value": round(float(active.mean()), 2),
+                        "consumer_n": daily_user_n,
+                    },
+                ]
+            )
+        for bin_label, lo, hi in [("units_bin_0", 0, 0), ("units_bin_1", 1, 1), ("units_bin_2plus", 2, None)]:
+            if hi is None:
+                count = int((ed_units >= lo).sum())
+            elif lo == hi:
+                count = int((ed_units == lo).sum())
+            else:
+                count = int(((ed_units >= lo) & (ed_units <= hi)).sum())
+            freq_rows.append(
+                {
+                    "metric": bin_label,
+                    "n": count,
+                    "pct_of_ed_gate_yes": round(count / ed_n * 100, 2) if ed_n else 0.0,
+                }
+            )
+        if "high_day_uplift_ratio" in df.columns:
+            uplift = df.loc[df["daily_caffeine_mg"] > 0, "high_day_uplift_ratio"].dropna()
+            if len(uplift):
+                freq_rows.append(
+                    {
+                        "metric": "mean_high_day_uplift_ratio",
+                        "value": round(float(uplift.mean()), 2),
+                        "consumer_n": int(len(uplift)),
+                    }
+                )
+        tables["energy_drink_frequency"] = pd.DataFrame(freq_rows)
+
     total_col = intake.get("total", "daily_caffeine_mg")
     if perceived_col in df.columns and total_col in df.columns:
         tertiles = tertile_labels(df[total_col])
@@ -301,7 +444,7 @@ def build_knowledge_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[str
         recalled_col = cols.get("labels_recalled")
         if recalled_col and recalled_col in df.columns:
             seen_mask = df[seen_col].astype(str).str.strip().eq("Sí")
-            tables["labels_recalled"] = multiselect_endorsements(df.loc[seen_mask, recalled_col], "labels_recalled")
+            tables["labels_recalled"] = _ms(df.loc[seen_mask, recalled_col], "labels_recalled", config, recalled_col)
 
     return tables
 
@@ -324,11 +467,34 @@ def build_health_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[str, p
                 tables[label] = n_pct_table(df[column], label)
 
     adverse_col = cols.get("adverse_effects")
+    adverse_opts = _ms_opts(config, adverse_col) if adverse_col else []
     if adverse_col and adverse_col in df.columns:
-        tables["adverse_effects"] = multiselect_endorsements(df[adverse_col], "adverse_effects")
+        tables["adverse_effects"] = _ms(df[adverse_col], "adverse_effects", config, adverse_col)
 
-    if "QID39" in df.columns and adverse_col in df.columns:
-        ed_users = df["QID39"].map(_is_yes)
+    ed_gate = gates.get("energy_drinks", "QID39") if (gates := config.get("columns", {}).get("consumption_gates", {})) else "QID39"
+    if ed_gate in df.columns and adverse_col and adverse_col in df.columns and adverse_opts:
+        ed_users = df[ed_gate].map(_is_yes)
+        ae_rows = []
+        for option in adverse_opts:
+            for group, mask in [("energy_drink_users", ed_users), ("non_energy_drink_users", ~ed_users)]:
+                group_n = int(mask.sum())
+                endorsed = df.loc[mask, adverse_col].map(
+                    lambda v: option in parse_multiselect_response(v, adverse_opts)
+                )
+                count = int(endorsed.sum())
+                ae_rows.append(
+                    {
+                        "option": option,
+                        "group": group,
+                        "n": group_n,
+                        "endorsed_n": count,
+                        "pct": round(count / group_n * 100, 2) if group_n else 0.0,
+                    }
+                )
+        tables["adverse_effects_by_energy_drink_use"] = pd.DataFrame(ae_rows)
+
+    if ed_gate in df.columns and adverse_col and adverse_col in df.columns:
+        ed_users = df[ed_gate].map(_is_yes)
         any_adverse = df[adverse_col].notna() & df[adverse_col].astype(str).str.strip().ne("")
         rows = []
         for group, mask in [("energy_drink_users", ed_users), ("non_energy_drink_users", ~ed_users)]:
@@ -345,6 +511,134 @@ def build_health_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[str, p
             )
         tables["adverse_by_energy_drink_use"] = pd.DataFrame(rows)
 
+    health_cols = config.get("columns", {})
+    intake_col = health_cols.get("intake", {}).get("total", "daily_caffeine_mg")
+    gates = config.get("columns", {}).get("consumption_gates", {})
+    ed_gate_col = gates.get("energy_drinks", "QID39")
+    intake_tertile = tertile_labels(df[intake_col]) if intake_col in df.columns else None
+    ed_use = df[ed_gate_col].map(_is_yes) if ed_gate_col in df.columns else None
+
+    sleep_anxiety_intake_rows = []
+    sleep_anxiety_ed_rows = []
+    for var_name, var_key in [("sleep_problems", "sleep_problems"), ("anxiety_stress", "anxiety_stress")]:
+        var_col = cols.get(var_key)
+        if not var_col or var_col not in df.columns:
+            continue
+        if intake_tertile is not None:
+            frame = pd.DataFrame({"level": intake_tertile, "value": df[var_col]})
+            for (level, value), count in frame.dropna().groupby(["level", "value"], observed=True).size().items():
+                level_n = int((frame["level"] == level).sum())
+                sleep_anxiety_intake_rows.append(
+                    {
+                        "health_variable": var_name,
+                        "intake_tertile": str(level),
+                        "value": value,
+                        "n": int(count),
+                        "pct_within_tertile": round(int(count) / level_n * 100, 2) if level_n else 0.0,
+                    }
+                )
+        if ed_use is not None:
+            frame = pd.DataFrame(
+                {
+                    "group": ed_use.map({True: "energy_drink_users", False: "non_energy_drink_users"}),
+                    "value": df[var_col],
+                }
+            )
+            for (group, value), count in frame.dropna().groupby(["group", "value"], observed=True).size().items():
+                group_n = int((frame["group"] == group).sum())
+                sleep_anxiety_ed_rows.append(
+                    {
+                        "health_variable": var_name,
+                        "group": group,
+                        "value": value,
+                        "n": int(count),
+                        "pct_within_group": round(int(count) / group_n * 100, 2) if group_n else 0.0,
+                    }
+                )
+    if sleep_anxiety_intake_rows:
+        tables["sleep_anxiety_by_intake_tertile"] = pd.DataFrame(sleep_anxiety_intake_rows)
+    if sleep_anxiety_ed_rows:
+        tables["sleep_anxiety_by_ed_use"] = pd.DataFrame(sleep_anxiety_ed_rows)
+
+    return tables
+
+
+def build_calibration_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[str, pd.DataFrame]:
+    cols = config.get("columns", {})
+    intake_cols = cols.get("intake", {})
+    answer_key: dict[str, str] = config.get("quiz_answer_key", {})
+    tables: dict[str, pd.DataFrame] = {}
+
+    if "QID29" in df.columns:
+        knows = df["QID29"] == answer_key.get("QID29", "400 mg")
+        know_series = knows.map({True: "correct", False: "incorrect"})
+        exceed_cols = [
+            (intake_cols.get("exceeds_400mg", "exceeds_400mg"), "daily_exceeds_400mg"),
+            (intake_cols.get("high_day_exceeds_400mg", "high_day_exceeds_400mg"), "high_day_exceeds_400mg"),
+        ]
+        cal_rows = []
+        for exceed_col, exceed_label in exceed_cols:
+            if exceed_col not in df.columns:
+                continue
+            frame = pd.DataFrame(
+                {
+                    "knows_400mg_limit": know_series,
+                    "exceedance": df[exceed_col].map({True: "exceeds", False: "within_limit"}),
+                }
+            )
+            for (knowledge, exceedance), count in (
+                frame.dropna().groupby(["knows_400mg_limit", "exceedance"], observed=True).size().items()
+            ):
+                cal_rows.append(
+                    {
+                        "knows_400mg_limit": knowledge,
+                        "exceedance_measure": exceed_label,
+                        "exceedance": exceedance,
+                        "n": int(count),
+                    }
+                )
+        if cal_rows:
+            result = pd.DataFrame(cal_rows)
+            result["pct_within_knowledge"] = (
+                result.groupby(["knows_400mg_limit", "exceedance_measure"])["n"]
+                .transform(lambda s: (s / s.sum() * 100).round(2))
+            )
+            tables["knowledge_400mg_vs_exceedance"] = result
+
+    informed_col = cols.get("self_informedness")
+    score_col = cols.get("quiz_score", "SC_3Jkll3AwFeoEZJc")
+    if informed_col in df.columns and score_col in df.columns:
+        frame = pd.DataFrame(
+            {
+                "self_informedness": df[informed_col],
+                "quiz_tertile": tertile_labels(pd.to_numeric(df[score_col], errors="coerce")),
+            }
+        )
+        tables["self_informedness_vs_quiz_tertile"] = _crosstab_bidirectional(
+            frame,
+            "self_informedness",
+            "quiz_tertile",
+            row_label="self_informedness",
+            col_label="quiz_tertile",
+        )
+
+    perceived_col = cols.get("self_perceived_intake")
+    total_col = intake_cols.get("total", "daily_caffeine_mg")
+    if perceived_col in df.columns and total_col in df.columns:
+        frame = pd.DataFrame(
+            {
+                "perceived": df[perceived_col],
+                "intake_tertile": tertile_labels(df[total_col]),
+            }
+        )
+        tables["perceived_vs_actual_intake"] = _crosstab_bidirectional(
+            frame,
+            "perceived",
+            "intake_tertile",
+            row_label="perceived",
+            col_label="intake_tertile",
+        )
+
     return tables
 
 
@@ -353,6 +647,7 @@ def build_stratified_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[st
     intake_cols = config.get("columns", {}).get("intake", {})
     gates = config.get("columns", {}).get("consumption_gates", {})
     score_col = config.get("columns", {}).get("quiz_score", "SC_3Jkll3AwFeoEZJc")
+    domain_df = domain_scores(df, config)
     tables: dict[str, pd.DataFrame] = {}
 
     def _stratify(stratifier_name: str, stratifier_col: str, *, is_tertile: bool = False) -> pd.DataFrame:
@@ -371,12 +666,22 @@ def build_stratified_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[st
             total_col = intake_cols.get("total", "daily_caffeine_mg")
             if total_col in df.columns:
                 row["mean_daily_caffeine_mg"] = round(float(subset[total_col].mean()), 2)
+                row["median_daily_caffeine_mg"] = round(float(subset[total_col].median()), 2)
             high_day_col = intake_cols.get("high_day_total", "high_day_caffeine_mg")
             if high_day_col in df.columns:
                 row["mean_high_day_caffeine_mg"] = round(float(subset[high_day_col].mean()), 2)
+                row["median_high_day_caffeine_mg"] = round(float(subset[high_day_col].median()), 2)
             additional_col = intake_cols.get("additional_total", "additional_caffeine_mg")
             if additional_col in df.columns:
                 row["mean_additional_caffeine_mg"] = round(float(subset[additional_col].mean()), 2)
+            for pct_key, col_name in [
+                ("pct_exceeds_200mg", intake_cols.get("exceeds_200mg", "exceeds_200mg")),
+                ("pct_exceeds_400mg", intake_cols.get("exceeds_400mg", "exceeds_400mg")),
+                ("pct_high_day_exceeds_400mg", intake_cols.get("high_day_exceeds_400mg", "high_day_exceeds_400mg")),
+                ("pct_exceeds_500mg", "exceeds_500mg"),
+            ]:
+                if col_name in subset.columns:
+                    row[pct_key] = round(float(subset[col_name].astype(bool).mean() * 100), 2)
             ed_gate = gates.get("energy_drinks", "QID39")
             if ed_gate in df.columns:
                 row["energy_drink_prevalence_pct"] = round(
@@ -387,6 +692,9 @@ def build_stratified_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[st
                 row["mean_energy_drink_mg"] = round(float(subset[ed_mg].mean()), 2)
             if score_col in df.columns:
                 row["mean_quiz_score"] = round(float(pd.to_numeric(subset[score_col], errors="coerce").mean()), 2)
+            if not domain_df.empty:
+                for domain_col in domain_df.columns:
+                    row[f"mean_{domain_col}"] = round(float(domain_df.loc[mask, domain_col].mean()), 2)
             rows.append(row)
         return pd.DataFrame(rows)
 
@@ -394,7 +702,11 @@ def build_stratified_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[st
         tables["by_knowledge_tertile"] = _stratify(
             "knowledge_tertile", stratifiers["knowledge_tertiles"], is_tertile=True
         )
-    for name in ["self_informedness", "gender", "year_of_study", "caffeine_budget"]:
+    if "intake_tertiles" in stratifiers:
+        tables["by_intake_tertile"] = _stratify(
+            "intake_tertile", stratifiers["intake_tertiles"], is_tertile=True
+        )
+    for name in ["self_informedness", "gender", "year_of_study", "caffeine_budget", "financial_support_primary"]:
         if name in stratifiers:
             tables[f"by_{name}"] = _stratify(name, stratifiers[name])
 
@@ -465,5 +777,11 @@ def build_tier2_tables(df: pd.DataFrame, config: dict[str, Any]) -> dict[str, pd
             tables["soda_variant_preference"] = n_pct_table(
                 df.loc[soda_users, soda_variant_col], "soda_variant"
             )
+
+    text_rows = [
+        manual_text_summary(df, "QID53_TEXT", "pills_free_text"),
+        manual_text_summary(df, "QID54_1_TEXT", "other_caffeine_free_text"),
+    ]
+    tables["manual_intake_text_summary"] = pd.DataFrame(text_rows)
 
     return tables

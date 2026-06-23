@@ -1,4 +1,4 @@
-stratifier,level,n,mean_daily_caffeine_mg,mean_high_day_caffeine_mg,mean_additional_caffeine_mg,energy_drink_prevalence_pct,mean_energy_drink_mg,mean_quiz_score
-gender,Hombre,155,258.97,420.79,161.82,50.32,67.67,8.52
-gender,Mujer,255,248.79,411.69,162.89,41.96,62.18,8.31
-gender,Otro,11,339.45,554.18,214.73,90.91,147.09,6.55
+stratifier,level,n,mean_daily_caffeine_mg,median_daily_caffeine_mg,mean_high_day_caffeine_mg,median_high_day_caffeine_mg,mean_additional_caffeine_mg,pct_exceeds_200mg,pct_exceeds_400mg,pct_high_day_exceeds_400mg,pct_exceeds_500mg,energy_drink_prevalence_pct,mean_energy_drink_mg,mean_quiz_score,mean_quiz_domain_caffeine_content,mean_quiz_domain_comparative_potency,mean_quiz_domain_safety_risk,mean_quiz_domain_ingredients_myths
+gender,Hombre,155,258.97,180.0,420.79,325.0,161.82,45.16,20.0,38.71,16.13,50.32,67.67,8.52,1.31,1.01,5.38,0.82
+gender,Mujer,255,248.79,195.0,411.69,293.0,162.89,47.84,18.82,39.61,12.94,41.96,62.18,8.31,1.16,0.93,5.34,0.89
+gender,Otro,11,339.45,231.0,554.18,231.0,214.73,54.55,27.27,45.45,18.18,90.91,147.09,6.55,1.0,1.0,3.91,0.64

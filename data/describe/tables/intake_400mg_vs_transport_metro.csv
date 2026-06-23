@@ -1,0 +1,4 @@
+variable,category,under_400_n,under_400_pct,over_400_n,over_400_pct,total_n,under_400_pct_row,over_400_pct_row
+transport_metro,Metro,293,86.43,73,89.02,366,80.05,19.95
+transport_metro,No Metro,46,13.57,9,10.98,55,83.64,16.36
+transport_metro,Total,339,100.0,82,100.0,421,,

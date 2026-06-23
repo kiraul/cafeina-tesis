@@ -1,0 +1,13 @@
+variable,category,under_400_n,under_400_pct,over_400_n,over_400_pct,total_n,under_400_pct_row,over_400_pct_row
+career,Administración Pública,11,3.24,5,6.1,16,68.75,31.25
+career,Agronomía,38,11.21,7,8.54,45,84.44,15.56
+career,College Ciencias Sociales,18,5.31,4,4.88,22,81.82,18.18
+career,Ingeniería,69,20.35,7,8.54,76,90.79,9.21
+career,Ingeniería Comercial,18,5.31,5,6.1,23,78.26,21.74
+career,Medicina Veterinaria,17,5.01,4,4.88,21,80.95,19.05
+career,Other,112,33.04,36,43.9,148,75.68,24.32
+career,Pedagogía en Educación General Básica,14,4.13,4,4.88,18,77.78,22.22
+career,Pedagogía en Inglés para Educación Básica y Media,15,4.42,4,4.88,19,78.95,21.05
+career,Psicología,17,5.01,1,1.22,18,94.44,5.56
+career,Química y Farmacia,10,2.95,5,6.1,15,66.67,33.33
+career,Total,339,100.0,82,100.0,421,,

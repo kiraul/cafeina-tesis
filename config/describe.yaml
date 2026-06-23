@@ -15,7 +15,92 @@ output:
 thresholds:
   exceeds_400mg: 400
   exceeds_200mg: 200
+  exceeds_500mg: 500
   career_top_n: 10
+
+multiselect_options:
+  QID7:
+    - Micro
+    - Metro
+    - Auto
+    - Caminar
+    - Bicicleta
+    - Otro
+  QID8:
+    - Beca (JUNAEB, Bicentenario, Nuevo Milenio...)
+    - Crédito estudiantil (CAE, FSCU...)
+    - Gratuidad
+    - Apoyo familiar (parcial)
+    - Trabajo personal durante mis estudios
+    - Ahorros propios
+    - Ninguno-- el apoyo económico de mi familia paga para mis estudios
+    - Ninguno-- el apoyo económico de mi familia paga para mis estudios completamente
+    - No sé
+  QID36:
+    - Alto en azúcares (si no es una sin azúcar)
+    - No recomendable en embarazo ni lactancia
+    - No recomendable para menores de 15 años
+    - No recomendable para diabéticos
+    - No sé
+  QID42:
+    - Red Bull
+    - Monster
+    - Score
+  QID73:
+    - Nunca tomo bebidas energéticas
+    - En la mañana
+    - Durante once
+    - Con otras comidas
+    - En campus socialmente
+    - En campus para estudiar/trabajar
+    - Afuera de campus para estudiar/trabajar
+    - Socialmente afuera de campus
+    - Para deportes/el gimnasio
+    - Para un trasnoche
+    - Cuando sale a carretear-- Mezclado con alcohol
+    - Cuando sale a carretear-- Sola (sin mezclar con alcohol)
+    - Otro
+  QID74:
+    - Nunca tomo bebidas energéticas
+    - Sentir más despierta
+    - Aumentar el enfoque/rendimiento académico
+    - Tienen buen sabor
+    - El estético
+    - Estar con mejor animo
+    - Mejor rendimiento atlético
+    - Beneficios positivos para la salud
+    - Otro
+  QID82:
+    - Molestias del estómago o problemas gastrointestinales (como acidez, nausea, dolor de estómago o diarrea)
+    - Palpitaciones/taquicardia
+    - Temblores
+    - Dolores de cabeza
+    - Incontinencia/urgencia de orinar
+    - Otro
+  QID89:
+    - Nunca tomo café o té
+    - Sentir más despierta
+    - Aumentar el enfoque/rendimiento académico
+    - Tienen buen sabor
+    - El estético
+    - Estar con mejor animo
+    - Mejor rendimiento atlético
+    - Beneficios positivos para la salud
+    - Otro
+  QID90:
+    - Nunca tomo café o té
+    - En la mañana
+    - Durante once
+    - Con otras comidas
+    - En campus socialmente
+    - En campus para estudiar/trabajar
+    - Afuera de campus para estudiar/trabajar
+    - Socialmente afuera de campus
+    - Para deportes/el gimnasio
+    - Para un trasnoche
+    - Cuando sale a carretear-- Mezclado con alcohol
+    - Cuando sale a carretear-- Sola (sin mezclar con alcohol)
+    - Otro
 
 columns:
   age: QID3_TEXT
@@ -134,10 +219,25 @@ likert_agreement_values:
 
 stratifiers:
   knowledge_tertiles: SC_3Jkll3AwFeoEZJc
+  intake_tertiles: daily_caffeine_mg
   self_informedness: QID14
   gender: QID4
   year_of_study: QID6
   caffeine_budget: QID9
+  financial_support_primary: financial_support_primary
+
+# Chi-square: demographic distributions by ≤400 vs >400 mg/day daily intake.
+intake_group_tests:
+  enabled: true
+  threshold_mg: 400
+  career_top_n: 10
+  demographics:
+    gender: QID4
+    year_of_study: QID6
+    career: QID5
+    caffeine_budget: QID9
+    transport_metro: transport_metro
+    financial_support_gratuidad: financial_support_gratuidad
 
 counterfactual_gates:
   more_energy_drinks: QID1220291104

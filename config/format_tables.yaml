@@ -1,0 +1,32 @@
+# Format tables configuration for Cafeína Tesis.
+# Reads describe-data CSV outputs and renders publication-ready PNG figures.
+
+input:
+  describe_dir: data/describe
+  tables_dir: tables
+  summary_file: summary.json
+
+output:
+  dir: data/formatted_tables
+  dpi: 300
+  format: png
+
+style:
+  font_family: DejaVu Sans
+  font_size: 9.0
+  caption_font_size: 10
+  header_fill: "#FFFFFF"
+  header_text: "#1A1A1A"
+  row_alt_fill: "#FFFFFF"
+  total_row_fill: "#FFFFFF"
+  text_color: "#1A1A1A"
+  rule_color: "#1A1A1A"
+  rule_width: 1.0
+  caption_above: true
+  number_tables: true
+  language: es
+
+selection:
+  mode: all
+  sections: []
+  tables: []
